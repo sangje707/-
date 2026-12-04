@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHI-PROG v8 | 건축 스페이스 프로그램 · 건축개요표 · 법규·피난·일조권·A/B 비교기</title>
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --surface: #ffffff;
+    --ink: #1e1d1b;
+    --muted: #68645e;
+    --accent: #8e2d2b;
+    --accent-soft: rgba(142, 45, 43, 0.08);
+    --line: rgba(30, 29, 27, 0.12);
+    --radius: 12px;
+    --c-public: #3b6e8c;
+    --c-work: #8e2d2b;
+    --c-core: #5c636a;
+    --c-nature: #4d7c42;
+    --c-parking: #7d6b5d;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.55;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); }
+  .brand span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+  .preset-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .btn-sm {
+    padding: 6.5px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); font: inherit; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; color: var(--ink); transition: all .15s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .btn-primary:hover { opacity: 0.92; color: #fff; }
+  .btn-save {
+    background: #1f5f3b; color: #fff; border-color: #1f5f3b;
+  }
+  .btn-save:hover { opacity: 0.92; color: #fff; }
+  .btn-outline-blue {
+    background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe;
+  }
+  .btn-outline-blue:hover { background: #dbeafe; color: #1e40af; }
+  .btn-outline-purple {
+    background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe;
+  }
+  .btn-outline-purple:hover { background: #ede9fe; color: #5b21b6; }
+  .btn-danger {
+    color: #b91c1c; border-color: rgba(185,28,28,0.28); background: #fff5f5;
+  }
+  .btn-danger:hover { border-color: #b91c1c; color: #b91c1c; }
+
+  .preset-select {
+    padding: 6.5px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; font: inherit; font-size: 12px; font-weight: 700;
+    color: var(--ink); min-width: 205px;
+  }
+  .preset-status {
+    font-size: 11px; font-weight: 700; color: #1f5f3b;
+    background: #e9f5ee; padding: 4px 8px; border-radius: 6px;
+  }
+
+  .container {
+    max-width: 1460px; margin: 0 auto; padding: 20px;
+    display: grid; grid-template-columns: 480px 1fr; gap: 20px; align-items: start;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 13px; font-size: 14.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 9px; border-bottom: 1px solid var(--line);
+    gap: 8px; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px; padding: 3px 8px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700;
+  }
+  .badge-bf {
+    font-size: 11px; padding: 3px 8px; border-radius: 6px;
+    background: #e0f2fe; color: #0369a1; font-weight: 700;
+  }
+  .auto-chip {
+    display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 700;
+    color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe;
+    padding: 3px 8px; border-radius: 6px;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 11.5px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  input, select, textarea {
+    width: 100%; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: #fcfbfa;
+    font: inherit; font-size: 12.5px; color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+
+  .inline-row { display: flex; gap: 6px; }
+  .inline-row input { flex: 1; }
+
+  .bf-toggle-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px;
+    padding: 8px 11px; font-size: 12px; color: #0c4a6e;
+  }
+  .bf-toggle-bar label { color: #0c4a6e; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; margin: 0; }
+  .bf-toggle-bar input[type="checkbox"] { width: auto; margin: 0; accent-color: #0284c7; }
+
+  .room-bf-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 8px 11px; font-size: 12px;
+  }
+  .room-bf-bar label {
+    color: #0f172a; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; gap: 6px; margin: 0;
+  }
+  .room-bf-bar input[type="checkbox"] { width: auto; margin: 0; accent-color: #0284c7; }
+
+  .summary-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
+  }
+  .stat-box {
+    background: var(--bg); padding: 8px; border-radius: 8px; text-align: center;
+  }
+  .stat-box span { display: block; font-size: 11px; color: var(--muted); }
+  .stat-box b { font-size: 13.5px; color: var(--ink); }
+
+  .code-panel {
+    margin-top: 12px; padding: 11px 13px; border-radius: 9px;
+    background: #f8f7f3; border: 1px solid var(--line);
+    font-size: 11.8px; color: #3a3732; line-height: 1.55;
+  }
+  .code-panel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+  }
+  .code-panel-head b { color: var(--accent); font-size: 12px; }
+  .law-pill {
+    display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 800; margin-right: 4px;
+  }
+  .law-pill.warn { background: #fee2e2; color: #b91c1c; }
+  .law-pill.ok { background: #dcfce7; color: #166534; }
+  .law-pill.info { background: #e0f2fe; color: #075985; }
+
+  .source-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .source-link {
+    font-size: 11px; font-weight: 700; color: #1d4ed8; background: #eff6ff;
+    border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 5px; text-decoration: none;
+  }
+  .source-link:hover { background: #dbeafe; }
+
+  .guide-box {
+    margin-top: 11px; padding: 11px 13px; border-radius: 10px;
+    background: var(--accent-soft); border-left: 3.5px solid var(--accent);
+    font-size: 12px; line-height: 1.58; color: #332928;
+  }
+  .guide-box b { color: var(--accent); }
+  .ai-tag {
+    display: inline-block; font-size: 10px; font-weight: 800;
+    background: #1e1d1b; color: #fff; padding: 1px 6px; border-radius: 4px;
+    margin-right: 4px; vertical-align: middle;
+  }
+  .bf-tag {
+    display: inline-block; font-size: 10px; font-weight: 800;
+    background: #0284c7; color: #fff; padding: 1px 6px; border-radius: 4px;
+    margin-left: 4px; vertical-align: middle;
+  }
+  .bf-off-tag {
+    display: inline-block; font-size: 10px; font-weight: 800;
+    background: #64748b; color: #fff; padding: 1px 6px; border-radius: 4px;
+    margin-left: 4px; vertical-align: middle;
+  }
+  .guide-actions {
+    margin-top: 10px; display: flex; gap: 7px; align-items: center; flex-wrap: wrap;
+  }
+
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px 15px;
+  }
+  .kpi span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .kpi strong { display: block; font-size: 19px; margin-top: 4px; font-weight: 800; }
+  .kpi small { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+  .kpi.warn strong { color: #c92a2a; }
+  .kpi.ok strong { color: #2b8a3e; }
+
+  .circ-bar-wrap {
+    margin-top: 12px; padding: 10px 12px; border-radius: 9px;
+    background: #f8f7f3; border: 1px solid var(--line); font-size: 12px;
+  }
+  .circ-meter {
+    height: 10px; background: #e5e2da; border-radius: 6px; overflow: hidden;
+    display: flex; margin: 6px 0;
+  }
+  .circ-seg-net { background: #3b6e8c; height: 100%; }
+  .circ-seg-core { background: #5c636a; height: 100%; }
+  .circ-seg-buffer { background: #d97706; height: 100%; }
+
+  .stack-wrap { display: flex; flex-direction: column; gap: 7px; }
+  .floor-row {
+    display: grid; grid-template-columns: 80px 1fr 110px; gap: 12px; align-items: center;
+  }
+  .floor-label { font-size: 12.5px; font-weight: 800; text-align: right; color: var(--ink); }
+  .floor-bar-bg {
+    height: 34px; background: #ece9e2; border-radius: 8px; overflow: hidden;
+    display: flex; border: 1px solid rgba(0,0,0,0.06);
+  }
+  .room-seg {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px; font-weight: 700; padding: 0 6px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border-right: 1px solid rgba(255,255,255,0.28);
+  }
+  .floor-area-txt { font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; }
+  .floor-area-txt.over { color: #c92a2a; }
+
+  .legend {
+    display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; font-weight: 600;
+  }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  .bulk-toolbar {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    background: #f8f7f3; border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 10px; margin-bottom: 10px; font-size: 11.5px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: var(--bg); font-weight: 700; color: var(--muted); font-size: 11.5px; }
+  td.num, th.num { text-align: right; }
+  .del-btn {
+    border: 0; background: transparent; color: #999; cursor: pointer; font-weight: 700; font-size: 14px;
+  }
+  .del-btn:hover { color: #c92a2a; }
+  .inline-area-input {
+    width: 72px; padding: 4px 6px; text-align: right; font-weight: 700;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff;
+  }
+
+  .badge-cap {
+    display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700;
+  }
+  .badge-cap.ok { background: #e9f5ee; color: #1f5f3b; }
+  .badge-cap.low { background: #fff1f2; color: #be123c; }
+  .badge-cap.neutral { background: #f1f5f9; color: #475569; }
+
+  .overview-table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px; border: 1.5px solid #2b2927;
+  }
+  .overview-table th, .overview-table td {
+    border: 1px solid rgba(30,29,27,0.22); padding: 8px 11px; vertical-align: middle;
+  }
+  .overview-table th {
+    background: #f3f1ec; color: #2b2927; font-weight: 800; width: 17%; text-align: center;
+  }
+  .overview-table td {
+    background: #fff; color: #1e1d1b; width: 33%;
+  }
+  .overview-subtable {
+    width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; border: 1px solid rgba(30,29,27,0.25);
+  }
+  .overview-subtable th, .overview-subtable td {
+    border: 1px solid rgba(30,29,27,0.2); padding: 6px 9px;
+  }
+  .overview-subtable th { background: #f3f1ec; text-align: center; font-weight: 800; }
+
+  .compare-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px;
+  }
+  .compare-box {
+    border: 1px solid var(--line); border-radius: 10px; padding: 13px; background: #fcfbfa;
+  }
+  .compare-box h4 {
+    margin: 0 0 8px; font-size: 13.5px; color: var(--accent); display: flex; justify-content: space-between;
+  }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+  .compare-table th, .compare-table td { border: 1px solid var(--line); padding: 7px 9px; }
+  .compare-table th { background: var(--bg); text-align: center; }
+
+  .prompt-box {
+    background: #1e1d1b; color: #f4f3ef; border-radius: 9px; padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+    line-height: 1.5; white-space: pre-wrap; margin-top: 8px;
+  }
+
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.48);
+    z-index: 999; align-items: center; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 14px; padding: 22px; width: 92%; max-width: 460px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+  }
+  .modal-box h3 { margin: 0 0 8px; font-size: 16.5px; }
+  .modal-box p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px; }
+
+  .onepage-sheet { display: none; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 8mm 10mm; }
+    body { background: #fff !important; color: #111 !important; font-size: 9px !important; line-height: 1.32 !important; }
+    header, .container, .modal-backdrop { display: none !important; }
+    .onepage-sheet { display: block !important; width: 100%; }
+    .sheet-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-bottom: 2px solid #1e1d1b; padding-bottom: 4px; margin-bottom: 7px;
+    }
+    .sheet-header h1 { margin: 0; font-size: 14.5px; font-weight: 900; color: #8e2d2b; }
+    .sheet-header .meta { font-size: 8px; color: #555; text-align: right; }
+    .sheet-sec-title {
+      font-size: 10px; font-weight: 800; margin: 6px 0 3px;
+      padding-left: 6px; border-left: 3px solid #8e2d2b; color: #1e1d1b;
+    }
+    .sheet-ov-table { width: 100%; border-collapse: collapse; font-size: 8.5px; margin-bottom: 5px; }
+    .sheet-ov-table th, .sheet-ov-table td { border: 1px solid #999; padding: 3.5px 5px; }
+    .sheet-ov-table th { background: #f2f0eb; font-weight: 800; width: 15%; text-align: center; }
+    .sheet-ov-table td { width: 35%; }
+    .sheet-prog-table { width: 100%; border-collapse: collapse; font-size: 8px; }
+    .sheet-prog-table th, .sheet-prog-table td { border: 1px solid #bbb; padding: 2.5px 4px; }
+    .sheet-prog-table th { background: #f2f0eb; font-weight: 800; text-align: center; }
+    .sheet-prog-table td.num { text-align: right; }
+    .sheet-footer-note {
+      margin-top: 5px; font-size: 7.8px; color: #666; display: flex; justify-content: space-between;
+    }
+  }
+
+  @media (max-width: 1040px) {
+    .container { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>ARCHI-PROG</h1>
+    <span>스페이스 프로그램 · 건축개요표 · 일조/피난 법규 · A/B 비교기</span>
+  </div>
+  <div class="preset-bar">
+    <select id="presetSelector" class="preset-select" onchange="onSelectPreset(this.value)"></select>
+    <button class="btn-sm btn-save" type="button" onclick="saveCurrentPresetDirectly()">💾 현재 프리셋 저장</button>
+    <button class="btn-sm" type="button" onclick="openSaveAsModal()">+ 새 이름으로 저장</button>
+    <button class="btn-sm" type="button" id="renamePresetBtn" style="display:none;" onclick="openRenameModal()">이름 변경</button>
+    <button class="btn-sm btn-danger" type="button" id="deletePresetBtn" style="display:none;" onclick="deleteCurrentUserPreset()">삭제</button>
+    <span class="preset-status" id="presetSaveMsg">저장됨</span>
+    <button class="btn-sm btn-outline-purple" type="button" onclick="scrollToSection('abCompareSection')">⚖️ A/B안 비교</button>
+    <button class="btn-sm btn-outline-blue" type="button" onclick="scrollToSection('overviewSection')">📋 건축개요표</button>
+    <button class="btn-sm" type="button" onclick="exportCSV()">📊 CSV(엑셀) 내보내기</button>
+    <button class="btn-sm" type="button" onclick="exportJSON()">JSON 백업</button>
+    <button class="btn-sm" type="button" onclick="document.getElementById('importJsonInput').click()">JSON 불러오기</button>
+    <input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="importJSON(event)">
+    <button class="btn-sm btn-primary" type="button" onclick="window.print()">📄 한 장 결과표 PDF 인쇄</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="left-col">
+    <!-- 1. 대지 위치·용도지역·높이/일조권·피난·BF 법규 검토 -->
+    <div class="card">
+      <h2>1. 대지·용도지역·일조권·피난·BF 검토 <span class="badge">일조권·피난·계단</span></h2>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>프로젝트명 (건축개요표 표제)</label>
+          <input type="text" id="projectTitle" value="상남동 복합 업무·문화시설 신축공사" oninput="markUnsaved(); renderOverview(); syncOnePageSheet();">
+        </div>
+
+        <div class="form-group full">
+          <label>대지 위치 (입력 시 주용도·용도지역 자동 매칭)</label>
+          <div class="inline-row">
+            <input type="text" id="siteAddress" value="경상남도 창원시 성산구 상남동 70-5" placeholder="예: 상남동, 진해구, 사림동 중학교, 역세권 상가 등" oninput="onSiteAddressInput()">
+            <button class="btn-sm" type="button" onclick="openEumSite()">토지이음 ↗</button>
+          </div>
+          <div id="siteAutoDetectBanner" class="auto-chip">대지 위치 기반 용도 매칭 대기 중</div>
+        </div>
+
+        <div class="form-group full">
+          <label>국토계획법 용도지역 (건폐율·용적률·일조권 사선 자동 연동)</label>
+          <select id="zoningDistrict" onchange="onZoningDistrictChange()">
+            <option value="custom">직접 입력 (사용자 지정 건폐율·용적률)</option>
+            <option value="general_commercial" selected>일반상업지역 (건폐율 80% 이하 / 용적률 1,000% 이하)</option>
+            <option value="central_commercial">중심상업지역 (건폐율 90% 이하 / 용적률 1,500% 이하)</option>
+            <option value="neighborhood_commercial">근린상업지역 (건폐율 70% 이하 / 용적률 900% 이하)</option>
+            <option value="semi_residential">준주거지역 (건폐율 70% 이하 / 용적률 500% 이하 · 일조권 검토)</option>
+            <option value="class2_residential">제2종일반주거지역 (건폐율 60% 이하 / 용적률 250% 이하 · 일조권 필수)</option>
+            <option value="class3_residential">제3종일반주거지역 (건폐율 50% 이하 / 용적률 300% 이하 · 일조권 필수)</option>
+            <option value="class1_residential">제1종일반주거지역 (건폐율 60% 이하 / 용적률 200% 이하 · 일조권 필수)</option>
+            <option value="quasi_industrial">준공업지역 (건폐율 70% 이하 / 용적률 400% 이하)</option>
+            <option value="natural_green">자연녹지지역 (건폐율 20% 이하 / 용적률 100% 이하)</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label>건축물 주용도 (이용인원·주차·직통계단 기준 연동)</label>
+          <select id="buildingType" onchange="onBuildingTypeChange()">
+            <option value="office">일반업무시설 (평균 1인당 연면적 14㎡ 기준)</option>
+            <option value="culture">문화 및 집회시설 (평균 1인당 연면적 8.5㎡ 기준)</option>
+            <option value="neighborhood">제1·2종 근린생활시설 (평균 1인당 연면적 10㎡ 기준)</option>
+            <option value="education">교육연구시설 · 학교 (평균 1인당 연면적 9.5㎡ 기준)</option>
+            <option value="housing">공동주택 · 기숙사 (평균 1인당 연면적 22㎡ 기준)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>대지면적 (㎡)</label>
+          <input type="number" id="siteArea" value="1150" min="50" step="10" oninput="onDimensionOrUsageChange()">
+        </div>
+        <div class="form-group">
+          <label>
+            <span>예상 이용인원 (명)</span>
+            <button type="button" class="btn-sm" style="padding:1px 6px; font-size:10px;" onclick="resetAutoUsers()">자동재산정</button>
+          </label>
+          <input type="number" id="expectedUsers" value="329" min="1" step="5" oninput="onManualUsersInput()">
+        </div>
+
+        <div class="form-group">
+          <label>적용 건폐율 상한 (%)</label>
+          <input type="number" id="bcrLimit" value="60" min="10" max="100" oninput="markCustomZoning(); onDimensionOrUsageChange()">
+        </div>
+        <div class="form-group">
+          <label>적용 용적률 상한 (%)</label>
+          <input type="number" id="farLimit" value="400" min="50" max="1500" oninput="markCustomZoning(); onDimensionOrUsageChange()">
+        </div>
+
+        <div class="form-group">
+          <label>계획 지상 층수</label>
+          <input type="number" id="floorCount" value="7" min="1" max="40" oninput="onFloorOrBasementChange()">
+        </div>
+        <div class="form-group">
+          <label>계획 지하 층수</label>
+          <input type="number" id="basementCount" value="2" min="0" max="6" oninput="onFloorOrBasementChange()">
+        </div>
+
+        <div class="form-group">
+          <label>기준 층고 (m · 높이/일조 계산)</label>
+          <input type="number" id="floorHeight" value="3.9" min="2.7" max="7.0" step="0.1" oninput="onDimensionOrUsageChange()">
+        </div>
+        <div class="form-group">
+          <label>정북 인접대지 이격거리 (m)</label>
+          <input type="number" id="northSetback" value="4.5" min="0.5" max="50" step="0.5" oninput="onDimensionOrUsageChange()">
+        </div>
+
+        <div class="form-group full">
+          <label>옥상층(RF) 다이어그램 표시</label>
+          <select id="includeRoof" onchange="onFloorOrBasementChange()">
+            <option value="yes" selected>옥상층(RF) 포함</option>
+            <option value="no">옥상층 제외</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <div class="bf-toggle-bar">
+            <label>
+              <input type="checkbox" id="bfMode" checked onchange="onGlobalBfToggle()">
+              <span><b>프로젝트 BF(무장애)</b> 기본 활성화</span>
+            </label>
+            <span class="badge-bf">실별 개별 ON/OFF 가능</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-strip">
+        <div class="stat-box"><span>최대 건축면적</span><b id="maxFootprint">690 ㎡</b></div>
+        <div class="stat-box"><span>최대 지상 연면적</span><b id="maxGFA">4,600 ㎡</b></div>
+        <div class="stat-box"><span>예상 최고높이</span><b id="estBuildingHeight">28.5 m</b></div>
+      </div>
+
+      <div class="code-panel" id="codeCheckBox"></div>
+    </div>
+
+    <!-- 2. 실 입력 및 고유명사 AI 원단위·BF 면적 산출 -->
+    <div class="card">
+      <h2>2. 실(Room) 입력 및 AI 고유시설·BF 산출 <span class="badge">실별 BF·일괄복제</span></h2>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>실 이름 입력 (예: 촬영스튜디오, 헬스장, 카페, 계단, 화장실, 일반교실)</label>
+          <input type="text" id="roomName" value="촬영스튜디오" oninput="updateRoomRecommendation()">
+        </div>
+        <div class="form-group">
+          <label>조닝 분류</label>
+          <select id="roomZone" onchange="updateRoomRecommendation()">
+            <option value="work">주용도 · 업무/교실/전용</option>
+            <option value="public">공용 · 로비/아트리움/문화</option>
+            <option value="core">코어 · 계단/EV/설비</option>
+            <option value="nature">외부 · 테라스/중정/조경</option>
+            <option value="parking">지하 · 주차/램프</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>배치 층 선택</label>
+          <select id="roomFloor" onchange="onRoomFloorChange()"></select>
+        </div>
+
+        <div class="form-group full">
+          <div class="room-bf-bar">
+            <label>
+              <input type="checkbox" id="roomBfEnabled" checked onchange="updateRoomRecommendation()">
+              <span id="roomBfLabelText">이 실에 BF 디자인 면적 가산 적용</span>
+            </label>
+            <button type="button" class="btn-sm" style="padding:3px 8px; font-size:11px;" onclick="toggleRoomBfButton()">BF 적용 끄기/켜기</button>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label>계획 면적 (㎡)</label>
+          <input type="number" id="roomArea" value="140" min="1" step="1">
+        </div>
+      </div>
+
+      <div class="guide-box" id="recommendationBox"></div>
+      <div class="guide-actions">
+        <button class="btn-sm" type="button" onclick="applyRecommendedArea()">적정 면적 자동 적용</button>
+        <button class="btn-sm btn-primary" type="button" style="flex:1;" onclick="addRoom()">+ 실 추가</button>
+        <button class="btn-sm btn-outline-blue" type="button" onclick="openBulkAddModal()" title="여러 층에 동일한 실을 한 번에 추가">여러 층 일괄 추가</button>
+      </div>
+    </div>
+
+    <!-- 3. AI 시각화·다이어그램 프롬프트 자동 생성기 -->
+    <div class="card">
+      <h2>3. AI 매스·투시도 프롬프트 생성기 <span class="badge">mnml · rerender · 다이어그램</span></h2>
+      <div style="font-size:12px; color:var(--muted);">
+        현재 입력된 대지 위치, 층수, 주용도, 층별 조닝 구성을 바탕으로 건축 AI 렌더링 및 스페이스 다이어그램 프롬프트를 자동 조합합니다.
+      </div>
+      <div class="prompt-box" id="aiPromptOutput"></div>
+      <div class="guide-actions">
+        <button class="btn-sm btn-primary" type="button" onclick="copyAiPrompt()">📋 영문 시각화 프롬프트 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <!-- 상단 KPI 4종 -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <span>계획 지상 연면적</span>
+        <strong id="kpiGfa">0 ㎡</strong>
+        <small id="kpiFarRate">계획 용적률 0% / 상한 400%</small>
+      </div>
+      <div class="kpi">
+        <span>예상 이용인원 대비 면적</span>
+        <strong id="kpiUserReview">적정</strong>
+        <small id="kpiUserDetail">1인당 전용·공용 0.0㎡ 확보</small>
+      </div>
+      <div class="kpi">
+        <span>전용률 · 순환동선 검토</span>
+        <strong id="kpiEfficiency">0%</strong>
+        <small id="kpiCoreRatio">코어 비율 0%</small>
+      </div>
+      <div class="kpi" id="kpiStatusBox">
+        <span>법정 용적률 · 주차 검토</span>
+        <strong id="kpiStatus">법정 범위 내</strong>
+        <small id="kpiRemain">잔여 연면적 4,600 ㎡</small>
+      </div>
+    </div>
+
+    <!-- 층별 스택 다이어그램 + 순환동선 비율 분석 -->
+    <div class="card">
+      <h2>층별 조닝 스택 다이어그램 & 순환·복도 버퍼 분석 <span class="badge" id="stackFloorBadge">지상 7층 · 지하 2층</span></h2>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--c-work)"></i>주용도·업무/교실</span>
+        <span><i class="dot" style="background:var(--c-public)"></i>공용·문화·로비</span>
+        <span><i class="dot" style="background:var(--c-core)"></i>코어·설비(BF선택반영)</span>
+        <span><i class="dot" style="background:var(--c-nature)"></i>외부·테라스</span>
+        <span><i class="dot" style="background:var(--c-parking)"></i>지하·주차</span>
+      </div>
+      <div class="stack-wrap" id="stackDiagram"></div>
+      <div class="circ-bar-wrap" id="circulationAnalysisBox"></div>
+    </div>
+
+    <!-- 스페이스 프로그램 면적표 (인라인 수정 + 일괄 관리) -->
+    <div class="card">
+      <h2>스페이스 프로그램 면적표 (인라인 수정 · 일괄 제어) <span class="badge" id="tableUserBadge">예상 이용인원 329명 기준</span></h2>
+      <div class="bulk-toolbar">
+        <b>일괄 제어:</b>
+        <button type="button" class="btn-sm" onclick="bulkToggleCoreBf(false)">1층 이상 코어 BF 일괄 끄기</button>
+        <button type="button" class="btn-sm" onclick="bulkToggleCoreBf(true)">전체 코어 BF 일괄 켜기</button>
+        <button type="button" class="btn-sm" onclick="openBulkAddModal()">+ 여러 층 실 일괄 복제</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>층</th>
+            <th>실 이름</th>
+            <th>조닝 분류</th>
+            <th class="num">계획 면적 (㎡)</th>
+            <th class="num">권장 수용/기준</th>
+            <th>이용인원 · BF 적용</th>
+            <th class="num">복제/삭제</th>
+          </tr>
+        </thead>
+        <tbody id="roomTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- A안 vs B안 계획안 나란히 비교 -->
+    <div class="card" id="abCompareSection">
+      <h2>
+        <span>⚖️ 계획안 A vs B 비교 스터디 (크리틱·대안 검토용)</span>
+        <span style="display:flex; gap:6px;">
+          <button class="btn-sm btn-outline-purple" type="button" onclick="captureSlot('A')">현재 상태를 A안에 담기</button>
+          <button class="btn-sm btn-outline-blue" type="button" onclick="captureSlot('B')">현재 상태를 B안에 담기</button>
+        </span>
+      </h2>
+      <div class="compare-grid">
+        <div class="compare-box" id="slotACard"></div>
+        <div class="compare-box" id="slotBCard"></div>
+      </div>
+      <div id="abDiffTableWrap"></div>
+    </div>
+
+    <!-- 건축개요표 -->
+    <div class="card" id="overviewSection">
+      <h2>
+        <span>건축개요표 (자동 생성)</span>
+        <span style="display:flex; gap:6px;">
+          <button class="btn-sm" type="button" onclick="copyOverviewText()">개요표 텍스트 복사</button>
+          <button class="btn-sm btn-primary" type="button" onclick="window.print()">📄 한 장 결과표 PDF 저장</button>
+        </span>
+      </h2>
+      <div id="buildingOverviewContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 한 장(1 Page) 요약 결과표 PDF 전용 영역 -->
+<div class="onepage-sheet" id="onePagePrintSheet"></div>
+
+<!-- 새 이름으로 프리셋 저장 모달 -->
+<div class="modal-backdrop" id="savePresetModal">
+  <div class="modal-box">
+    <h3>새 프리셋으로 저장</h3>
+    <p>프리셋 이름을 지정하면 프로젝트명, 대지 위치, 용도지역, 일조/층고 설정, BF 설정, 모든 실 구성을 독립된 프리셋으로 저장합니다.</p>
+    <div class="form-group">
+      <label>프리셋 이름 입력</label>
+      <input type="text" id="newPresetName" placeholder="예: 상남동 업무시설 7층안" onkeydown="if(event.key==='Enter') confirmSaveAsPreset()">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm" type="button" onclick="closeSaveModal()">취소</button>
+      <button class="btn-sm btn-primary" type="button" onclick="confirmSaveAsPreset()">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 프리셋 이름 변경 모달 -->
+<div class="modal-backdrop" id="renamePresetModal">
+  <div class="modal-box">
+    <h3>프리셋 이름 변경</h3>
+    <p>현재 선택된 사용자 프리셋의 이름을 수정합니다.</p>
+    <div class="form-group">
+      <label>새 프리셋 이름</label>
+      <input type="text" id="renamePresetInput" onkeydown="if(event.key==='Enter') confirmRenamePreset()">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm" type="button" onclick="closeRenameModal()">취소</button>
+      <button class="btn-sm btn-primary" type="button" onclick="confirmRenamePreset()">이름 변경</button>
+    </div>
+  </div>
+</div>
+
+<!-- 여러 층 실 일괄 복제/추가 모달 -->
+<div class="modal-backdrop" id="bulkAddModal">
+  <div class="modal-box">
+    <h3>여러 층에 실 일괄 추가</h3>
+    <p>현재 입력란(<b>2. 실 입력</b>)에 작성된 실 이름·조닝·면적·BF 설정을 지정한 연속 층 범위에 한 번에 배치합니다.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>시작 지상 층 (예: 2)</label>
+        <input type="number" id="bulkStartFloor" value="2" min="1" max="40">
+      </div>
+      <div class="form-group">
+        <label>종료 지상 층 (예: 6)</label>
+        <input type="number" id="bulkEndFloor" value="6" min="1" max="40">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm" type="button" onclick="closeBulkAddModal()">취소</button>
+      <button class="btn-sm btn-primary" type="button" onclick="confirmBulkAdd()">일괄 배치하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'archi_prog_user_presets_v8';
+const ACTIVE_PRESET_KEY = 'archi_prog_active_preset_v8';
+const AB_COMPARE_KEY = 'archi_prog_ab_slots_v8';
+
+const ZONING_DISTRICTS = {
+  custom: { name: '사용자 직접 입력', maxBcr: null, maxFar: null, sunlightRule: false, note: '지자체 도시계획조례 및 지구단위계획 지침을 직접 입력한 상태입니다.' },
+  general_commercial: { name: '일반상업지역', maxBcr: 80, maxFar: 1000, sunlightRule: false, note: '상업지역으로 정북방향 일조권 사선제한은 미적용(단, 인접 주거지역 경계 시 사선제한 검토 필요).' },
+  central_commercial: { name: '중심상업지역', maxBcr: 90, maxFar: 1500, sunlightRule: false, note: '중심상업지역 법정 건폐율 90% 이하, 용적률 1,500% 이하 구역입니다.' },
+  neighborhood_commercial: { name: '근린상업지역', maxBcr: 70, maxFar: 900, sunlightRule: false, note: '근린상업지역 법정 건폐율 70% 이하, 용적률 900% 이하 구역입니다.' },
+  semi_residential: { name: '준주거지역', maxBcr: 70, maxFar: 500, sunlightRule: false, note: '준주거지역은 일반 정북일조권은 제외되나, 인접 전용·일반주거지역 경계 시 일조권 사선제한(건축법 제61조)을 적용받습니다.' },
+  class2_residential: { name: '제2종일반주거지역', maxBcr: 60, maxFar: 250, sunlightRule: true, note: '제2종일반주거지역은 건축법 제61조에 따른 정북방향 일조권 사선제한(높이 10m 이하 1.5m, 초과 시 높이의 1/2 이상 이격) 필수 대상입니다.' },
+  class3_residential: { name: '제3종일반주거지역', maxBcr: 50, maxFar: 300, sunlightRule: true, note: '제3종일반주거지역은 정북방향 일조권 사선제한(높이 10m 이하 1.5m, 초과 시 높이의 1/2 이상 이격) 필수 대상입니다.' },
+  class1_residential: { name: '제1종일반주거지역', maxBcr: 60, maxFar: 200, sunlightRule: true, note: '제1종일반주거지역(4층 이하 원칙)은 정북방향 일조권 사선제한 필수 대상입니다.' },
+  quasi_industrial: { name: '준공업지역', maxBcr: 70, maxFar: 400, sunlightRule: false, note: '준공업지역 법정 건폐율 70% 이하, 용적률 400% 이하 구역입니다.' },
+  natural_green: { name: '자연녹지지역', maxBcr: 20, maxFar: 100, sunlightRule: false, note: '자연녹지지역 법정 건폐율 20% 이하, 용적률 100% 이하 구역입니다.' }
+};
+
+const BUILDING_SPECS = {
+  office: {
+    name: '일반업무시설',
+    enName: 'contemporary office and creative studio building',
+    grossSqmPerUser: 14.0,
+    parkingSqmPerCar: 150,
+    parkingLawBasis: '주차장법 시행령 [별표 1] 업무시설: 시설면적 150㎡당 1대',
+    sqmPerPersonNet: 11.5,
+    workShare: 0.58,
+    publicShare: 0.16,
+    coreShare: 0.17,
+    natureShare: 0.09
+  },
+  culture: {
+    name: '문화 및 집회시설',
+    enName: 'modern cultural complex and exhibition center',
+    grossSqmPerUser: 8.5,
+    parkingSqmPerCar: 150,
+    parkingLawBasis: '주차장법 시행령 [별표 1] 문화 및 집회시설: 시설면적 150㎡당 1대',
+    sqmPerPersonNet: 6.5,
+    workShare: 0.48,
+    publicShare: 0.26,
+    coreShare: 0.17,
+    natureShare: 0.09
+  },
+  neighborhood: {
+    name: '제1·2종 근린생활시설',
+    enName: 'mixed-use commercial retail and neighborhood complex',
+    grossSqmPerUser: 10.0,
+    parkingSqmPerCar: 200,
+    parkingLawBasis: '주차장법 시행령 [별표 1] 제1·2종 근린생활시설: 시설면적 200㎡당 1대',
+    sqmPerPersonNet: 8.0,
+    workShare: 0.62,
+    publicShare: 0.14,
+    coreShare: 0.16,
+    natureShare: 0.08
+  },
+  education: {
+    name: '교육연구시설 · 학교',
+    enName: 'contemporary middle school campus with central atrium',
+    grossSqmPerUser: 9.5,
+    parkingSqmPerCar: 150,
+    parkingLawBasis: '주차장법 시행령 [별표 1] 교육연구시설: 시설면적 150㎡당 1대',
+    sqmPerPersonNet: 7.5,
+    workShare: 0.54,
+    publicShare: 0.22,
+    coreShare: 0.16,
+    natureShare: 0.08
+  },
+  housing: {
+    name: '공동주택 · 기숙사',
+    enName: 'student dormitory and communal residential housing',
+    grossSqmPerUser: 22.0,
+    parkingSqmPerCar: 400,
+    parkingLawBasis: '주차장법 시행령 [별표 1] 기숙사: 시설면적 400㎡당 1대',
+    sqmPerPersonNet: 18.0,
+    workShare: 0.66,
+    publicShare: 0.10,
+    coreShare: 0.16,
+    natureShare: 0.08
+  }
+};
+
+const LOCATION_USAGE_RULES = [
+  { keywords: ['학교', '중학교', '고등학교', '초등학교', '대학교', '캠퍼스', '교육원', '사림동'], buildingType: 'education', zoning: 'class2_residential', bcr: 60, far: 250, label: '교육연구시설 · 학교 (제2종일반주거)' },
+  { keywords: ['문화', '박물관', '미술관', '전시', '공연', '도서관', '진해', '통신동', '우체국'], buildingType: 'culture', zoning: 'semi_residential', bcr: 70, far: 500, label: '문화 및 집회시설 (준주거지역)' },
+  { keywords: ['상가', '근린', '상업', '역세권', '로드숍', '카페거리', '시장', '중앙동'], buildingType: 'neighborhood', zoning: 'neighborhood_commercial', bcr: 70, far: 900, label: '제1·2종 근린생활시설 (근린상업지역)' },
+  { keywords: ['기숙사', '원룸', '주거', '아파트', '생활관', '메트로시티'], buildingType: 'housing', zoning: 'class3_residential', bcr: 50, far: 300, label: '공동주택 · 기숙사 (제3종일반주거)' },
+  { keywords: ['업무', '사옥', '오피스', '테크', '상남동', '성산구'], buildingType: 'office', zoning: 'general_commercial', bcr: 80, far: 1000, label: '일반업무시설 (일반상업지역)' }
+];
+
+const SPECIALIZED_FACILITY_RULES = [
+  { match: ['계단'], zone: 'core', baseArea: 22, bfMultiplier: 1.25, sqmPerPerson: 0, unitLabel: '직통·피난계단 1개소', tip: '계단 유효폭·중간참 확보 시 약 27~28㎡이며, 1층 이상 일반 코어에 BF를 적용하지 않을 경우 끄고 적용할 수 있습니다.' },
+  { match: ['화장실', '변소', '파우더'], zone: 'core', baseArea: 32, bfMultiplier: 1.38, sqmPerPerson: 0, unitLabel: '층별 남녀·장애인 화장실 1개소', tip: 'BF 적용 시 장애인 대변기 유효바닥(1.4×1.8m 이상)으로 약 44㎡, 미적용 시 일반 화장실(약 32㎡)로 산정됩니다.' },
+  { match: ['엘리베이터', '승강기', 'ev'], zone: 'core', baseArea: 14, bfMultiplier: 1.30, sqmPerPerson: 0, unitLabel: '승강기 승강로 및 홀', tip: 'BF 휠체어용 승강기 적용 시 약 18㎡, 미적용 시 일반 승강기 코어 면적으로 산정됩니다.' },
+  { match: ['eps', 'tps', '설비', '기계실', '전기실'], zone: 'core', baseArea: 24, bfMultiplier: 1.0, sqmPerPerson: 0, unitLabel: 'EPS/TPS 또는 설비실', tip: '설비 샤프트·기계·전기실은 설비 용량 및 기준층 모듈에 맞춰 구획합니다.' },
+  { match: ['촬영스튜디오', '포토스튜디오', '영상스튜디오', '호리존'], zone: 'work', baseArea: 145, bfMultiplier: 1.08, sqmPerPerson: 8.5, unitLabel: '촬영·호리존 스튜디오 (1개실 단위)', tip: '촬영 세트+대기·장비·분장실 포함 1개실당 약 130~165㎡ 수준으로 산정됩니다.' },
+  { match: ['연습스튜디오', '제작스튜디오', '녹음실', '편집실', '스튜디오'], zone: 'work', baseArea: 110, bfMultiplier: 1.08, sqmPerPerson: 6.5, unitLabel: '제작·연습 스튜디오 (1개실 단위)', tip: '중소형 제작·연습 스튜디오는 1실당 약 90~130㎡가 적정합니다.' },
+  { match: ['헬스장', '피트니스', '휘트니스', 'gx룸', '체력단련'], zone: 'public', baseArea: 185, bfMultiplier: 1.15, sqmPerPerson: 5.5, unitLabel: '헬스장 · 피트니스 센터', tip: '기구존+탈의·샤워실 포함 약 170~220㎡가 적정 단위입니다.' },
+  { match: ['필라테스', '요가'], zone: 'public', baseArea: 95, bfMultiplier: 1.12, sqmPerPerson: 4.5, unitLabel: '필라테스 · 요가 스튜디오', tip: '리포머·매트 및 탈의공간 기준 약 85~115㎡가 표준입니다.' },
+  { match: ['팝업스토어', '팝업', '편집숍', '리테일', '매장', '상가'], zone: 'public', baseArea: 120, bfMultiplier: 1.10, sqmPerPerson: 4.0, unitLabel: '단위 팝업스토어 · 리테일 매장', tip: '단일 매장 1개소당 약 90~150㎡ 수준으로 산정합니다.' },
+  { match: ['카페', '커피숍', '베이커리'], zone: 'public', baseArea: 68, bfMultiplier: 1.12, sqmPerPerson: 2.3, unitLabel: '단위 카페 (홀 + 바/주방)', tip: '건물 내 카페 1개소는 약 55~85㎡(약 25~35석)가 적정합니다.' },
+  { match: ['식당', '레스토랑', '푸드코트', '구내식당', '급식실'], zone: 'public', baseArea: 190, bfMultiplier: 1.12, sqmPerPerson: 2.0, unitLabel: '식당 · 구내식당', tip: '홀 및 주방 포함 약 180~220㎡가 적정 단위입니다.' },
+  { match: ['회의실', '세미나실', '미팅룸'], zone: 'work', baseArea: 54, bfMultiplier: 1.10, sqmPerPerson: 2.2, unitLabel: '중형 회의실 · 세미나실', tip: '20~25인용 회의·세미나실 1실 기준 약 48~65㎡가 표준입니다.' },
+  { match: ['일반교실', '표준교실', '교실'], zone: 'work', baseArea: 66, bfMultiplier: 1.08, sqmPerPerson: 2.4, unitLabel: '표준 일반교실 1실 (8.1m×8.1m 모듈)', tip: '표준 일반교실 1개실은 약 60~68㎡(25~30명 수용)가 기본 단위입니다.' },
+  { match: ['과학실', '컴퓨터실', '미술실', '음악실', '특별교실'], zone: 'work', baseArea: 92, bfMultiplier: 1.10, sqmPerPerson: 3.2, unitLabel: '특별교실 · 실습실', tip: '실험대·기자재·준비실 포함 특별교실 1실은 약 85~105㎡가 적정합니다.' },
+  { match: ['교무실', '행정실'], zone: 'work', baseArea: 95, bfMultiplier: 1.08, sqmPerPerson: 8.0, unitLabel: '교무실 · 행정실', tip: '교직원 업무·상담 공간 포함 약 90~110㎡가 적정합니다.' },
+  { match: ['강당', '체육관', '대회의실', '공연장'], zone: 'public', baseArea: 310, bfMultiplier: 1.15, sqmPerPerson: 1.5, unitLabel: '강당 · 다목적 홀', tip: '집회·강당 공간은 약 1.5㎡/인 기준이며, BF 적용 시 장애인 관람석·경사로가 가산됩니다.' },
+  { match: ['도서관', '도서실', '열람실', '북카페'], zone: 'public', baseArea: 210, bfMultiplier: 1.12, sqmPerPerson: 3.5, unitLabel: '열람실 · 도서관 단위 존', tip: '열람석 및 서가 기준 약 180~260㎡ 단위로 구획합니다.' },
+  { match: ['전시실', '갤러리', '전시장', '박물관'], zone: 'public', baseArea: 240, bfMultiplier: 1.10, sqmPerPerson: 4.0, unitLabel: '단위 전시실 · 갤러리', tip: '단위 기획·상설 전시실은 1개 홀당 약 200~280㎡가 적정합니다.' },
+  { match: ['로비', '홀', '아트리움'], zone: 'public', baseArea: 115, bfMultiplier: 1.15, sqmPerPerson: 3.0, unitLabel: '주출입 로비 · 홀', tip: '1층 주출입 로비는 건축면적의 15~22% 범위 내에서 계획합니다.' },
+  { match: ['주차', '램프'], zone: 'parking', baseArea: 480, bfMultiplier: 1.12, sqmPerPerson: 0, unitLabel: '지하 주차장', tip: '자주식 주차 1대당 약 32㎡(BF 반영 시 36㎡) 기준입니다.' }
+];
+
+const ZONE_META = {
+  work:    { name: '주용도·업무/교실', color: 'var(--c-work)', defaultSqmPerPerson: 9.0 },
+  public:  { name: '공용·문화·로비',   color: 'var(--c-public)', defaultSqmPerPerson: 4.5 },
+  core:    { name: '코어·설비',        color: 'var(--c-core)', defaultSqmPerPerson: 0 },
+  nature:  { name: '외부·테라스',      color: 'var(--c-nature)', defaultSqmPerPerson: 5.0 },
+  parking: { name: '지하·주차',        color: 'var(--c-parking)', defaultSqmPerPerson: 0 }
+};
+
+let rooms = [];
+let currentRecommendedArea = 140;
+let activePresetId = 'builtin:office';
+let userEditedExpectedUsers = false;
+let abSlots = { A: null, B: null };
+
+function loadAbSlots() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(AB_COMPARE_KEY) || '{}');
+    abSlots = { A: raw.A || null, B: raw.B || null };
+  } catch (e) {
+    abSlots = { A: null, B: null };
+  }
+}
+
+function saveAbSlots() {
+  localStorage.setItem(AB_COMPARE_KEY, JSON.stringify(abSlots));
+}
+
+function captureSlot(slotKey) {
+  const p = getBuildingParams();
+  const state = collectCurrentState();
+  const totalRoomArea = rooms.filter(r => r.zone !== 'parking' && r.zone !== 'nature').reduce((a, b) => a + b.area, 0);
+  const coreSum = rooms.filter(r => r.zone === 'core').reduce((a, b) => a + b.area, 0);
+  const efficiency = totalRoomArea > 0 ? Math.round(((totalRoomArea - coreSum) / totalRoomArea) * 100) : 0;
+
+  abSlots[slotKey] = {
+    capturedAt: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }),
+    title: p.projectTitle,
+    zoningName: p.zoningSpec.name,
+    usageName: p.spec.name,
+    floors: p.floors,
+    basements: p.basements,
+    plannedGFA: p.plannedGFA,
+    plannedFar: ((p.plannedGFA / p.siteArea) * 100).toFixed(1),
+    estParkingCount: p.estParkingCount,
+    expectedUsers: p.expectedUsers,
+    efficiency,
+    bfMode: p.bfMode,
+    roomCount: rooms.length,
+    state
+  };
+  saveAbSlots();
+  renderAbCompare();
+}
+
+function loadFromSlot(slotKey) {
+  const slot = abSlots[slotKey];
+  if (!slot || !slot.state) return;
+  applyState(slot.state.params, slot.state.rooms);
+  markUnsaved();
+}
+
+function renderAbCompare() {
+  ['A', 'B'].forEach(k => {
+    const slot = abSlots[k];
+    const el = document.getElementById(`slot${k}Card`);
+    if (!slot) {
+      el.innerHTML = `
+        <h4><span>${k}안 (비어 있음)</span></h4>
+        <div style="font-size:12px; color:var(--muted);">상단 <b>"현재 상태를 ${k}안에 담기"</b> 버튼을 눌러 계획안을 저장하면 나란히 비교할 수 있습니다.</div>
+      `;
+    } else {
+      el.innerHTML = `
+        <h4>
+          <span>${k}안: ${slot.title}</span>
+          <button type="button" class="btn-sm" style="padding:2px 7px; font-size:10.5px;" onclick="loadFromSlot('${k}')">이 안 불러오기</button>
+        </h4>
+        <div style="font-size:11.5px; color:var(--muted);">저장시각 ${slot.capturedAt} · ${slot.zoningName} · ${slot.usageName}</div>
+        <div style="margin-top:6px; font-size:12px;">
+          • 규모: 지하 ${slot.basements}층 / 지상 ${slot.floors}층 (${slot.roomCount}개 실)<br>
+          • 지상 연면적: <b>${slot.plannedGFA.toLocaleString()} ㎡</b> (용적률 <b>${slot.plannedFar}%</b>)<br>
+          • 전용률: <b>${slot.efficiency}%</b> · 법정주차: <b>${slot.estParkingCount}대</b> · 이용인원: <b>${slot.expectedUsers}명</b>
+        </div>
+      `;
+    }
+  });
+
+  const wrap = document.getElementById('abDiffTableWrap');
+  if (abSlots.A && abSlots.B) {
+    const a = abSlots.A;
+    const b = abSlots.B;
+    const diffGfa = b.plannedGFA - a.plannedGFA;
+    const diffFar = (Number(b.plannedFar) - Number(a.plannedFar)).toFixed(1);
+    const diffEff = b.efficiency - a.efficiency;
+    const diffCar = b.estParkingCount - a.estParkingCount;
+
+    wrap.innerHTML = `
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>비교 항목</th>
+            <th>A안 (${a.floors}F)</th>
+            <th>B안 (${b.floors}F)</th>
+            <th>차이 (B - A)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>지상 연면적</b></td>
+            <td class="num">${a.plannedGFA.toLocaleString()} ㎡</td>
+            <td class="num">${b.plannedGFA.toLocaleString()} ㎡</td>
+            <td class="num"><b>${diffGfa >= 0 ? '+' : ''}${diffGfa.toLocaleString()} ㎡</b></td>
+          </tr>
+          <tr>
+            <td><b>계획 용적률</b></td>
+            <td class="num">${a.plannedFar}%</td>
+            <td class="num">${b.plannedFar}%</td>
+            <td class="num"><b>${Number(diffFar) >= 0 ? '+' : ''}${diffFar}%</b></td>
+          </tr>
+          <tr>
+            <td><b>전용률</b></td>
+            <td class="num">${a.efficiency}%</td>
+            <td class="num">${b.efficiency}%</td>
+            <td class="num"><b>${diffEff >= 0 ? '+' : ''}${diffEff}%p</b></td>
+          </tr>
+          <tr>
+            <td><b>법정 주차대수</b></td>
+            <td class="num">${a.estParkingCount}대</td>
+            <td class="num">${b.estParkingCount}대</td>
+            <td class="num"><b>${diffCar >= 0 ? '+' : ''}${diffCar}대</b></td>
+          </tr>
+        </tbody>
+      </table>
+    `;
+  } else {
+    wrap.innerHTML = '';
+  }
+}
+
+function getUserPresets() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+}
+function setUserPresets(presets) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(presets));
+}
+function showSaveStatus(text) {
+  const el = document.getElementById('presetSaveMsg');
+  el.textContent = text;
+  el.style.background = '#e9f5ee';
+  el.style.color = '#1f5f3b';
+}
+function markUnsaved() {
+  const el = document.getElementById('presetSaveMsg');
+  el.textContent = '변경사항 있음 (저장 필요)';
+  el.style.background = '#fff3cd';
+  el.style.color = '#856404';
+}
+
+function collectCurrentState() {
+  return {
+    params: {
+      projectTitle: document.getElementById('projectTitle').value,
+      siteAddress: document.getElementById('siteAddress').value,
+      zoningDistrict: document.getElementById('zoningDistrict').value,
+      buildingType: document.getElementById('buildingType').value,
+      siteArea: Number(document.getElementById('siteArea').value),
+      expectedUsers: Number(document.getElementById('expectedUsers').value),
+      bcrLimit: Number(document.getElementById('bcrLimit').value),
+      farLimit: Number(document.getElementById('farLimit').value),
+      floorCount: Number(document.getElementById('floorCount').value),
+      basementCount: Number(document.getElementById('basementCount').value),
+      floorHeight: Number(document.getElementById('floorHeight').value),
+      northSetback: Number(document.getElementById('northSetback').value),
+      includeRoof: document.getElementById('includeRoof').value,
+      bfMode: document.getElementById('bfMode').checked
+    },
+    rooms: JSON.parse(JSON.stringify(rooms))
+  };
+}
+
+function refreshPresetDropdown(selectedVal = null) {
+  const sel = document.getElementById('presetSelector');
+  const target = selectedVal || activePresetId;
+  const userPresets = getUserPresets();
+
+  let html = `
+    <optgroup label="기본 제공 프리셋 (5종)">
+      <option value="builtin:office">기본 1: 복합 업무·스튜디오 (7F)</option>
+      <option value="builtin:culture">기본 2: 복합문화전시관 (5F)</option>
+      <option value="builtin:school">기본 3: 중학교 교사·세부프로그램 (5F)</option>
+      <option value="builtin:commercial">기본 4: 상업·근린생활 복합시설 (6F)</option>
+      <option value="builtin:dormitory">기본 5: 학생·청년 기숙사 복합 (8F)</option>
+    </optgroup>
+  `;
+
+  const keys = Object.keys(userPresets);
+  if (keys.length > 0) {
+    html += `<optgroup label="내가 저장한 프리셋 (${keys.length})">`;
+    keys.forEach(k => {
+      const item = userPresets[k];
+      const fl = item.params?.floorCount || 7;
+      html += `<option value="user:${k}">★ ${item.name} (${fl}F)</option>`;
+    });
+    html += `</optgroup>`;
+  }
+
+  sel.innerHTML = html;
+  sel.value = [...sel.options].some(o => o.value === target) ? target : 'builtin:office';
+  activePresetId = sel.value;
+  localStorage.setItem(ACTIVE_PRESET_KEY, activePresetId);
+
+  const isUser = activePresetId.startsWith('user:');
+  document.getElementById('deletePresetBtn').style.display = isUser ? 'inline-flex' : 'none';
+  document.getElementById('renamePresetBtn').style.display = isUser ? 'inline-flex' : 'none';
+}
+
+function saveCurrentPresetDirectly() {
+  if (activePresetId.startsWith('user:')) {
+    const key = activePresetId.replace('user:', '');
+    const presets = getUserPresets();
+    if (!presets[key]) { openSaveAsModal(); return; }
+    const state = collectCurrentState();
+    presets[key] = { name: presets[key].name, params: state.params, rooms: state.rooms, updatedAt: new Date().toISOString() };
+    setUserPresets(presets);
+    refreshPresetDropdown(`user:${key}`);
+    showSaveStatus(`"${presets[key].name}" 저장 완료`);
+  } else {
+    openSaveAsModal();
+  }
+}
+
+function openSaveAsModal() {
+  const title = document.getElementById('projectTitle').value.trim();
+  const fl = document.getElementById('floorCount').value;
+  document.getElementById('newPresetName').value = title ? `${title} (${fl}F)` : `건축계획안 (${fl}F)`;
+  document.getElementById('savePresetModal').classList.add('open');
+  setTimeout(() => { const inp = document.getElementById('newPresetName'); inp.focus(); inp.select(); }, 30);
+}
+function closeSaveModal() { document.getElementById('savePresetModal').classList.remove('open'); }
+function confirmSaveAsPreset() {
+  const name = document.getElementById('newPresetName').value.trim();
+  if (!name) { alert('프리셋 이름을 입력해 주세요.'); return; }
+  const state = collectCurrentState();
+  const key = 'preset_' + Date.now();
+  const presets = getUserPresets();
+  presets[key] = { name, params: state.params, rooms: state.rooms, updatedAt: new Date().toISOString() };
+  setUserPresets(presets);
+  closeSaveModal();
+  refreshPresetDropdown(`user:${key}`);
+  showSaveStatus(`"${name}" 저장 완료`);
+}
+
+function openRenameModal() {
+  if (!activePresetId.startsWith('user:')) return;
+  const key = activePresetId.replace('user:', '');
+  const presets = getUserPresets();
+  if (!presets[key]) return;
+  document.getElementById('renamePresetInput').value = presets[key].name;
+  document.getElementById('renamePresetModal').classList.add('open');
+  setTimeout(() => document.getElementById('renamePresetInput').focus(), 30);
+}
+function closeRenameModal() { document.getElementById('renamePresetModal').classList.remove('open'); }
+function confirmRenamePreset() {
+  if (!activePresetId.startsWith('user:')) return;
+  const key = activePresetId.replace('user:', '');
+  const presets = getUserPresets();
+  const newName = document.getElementById('renamePresetInput').value.trim();
+  if (!newName || !presets[key]) return;
+  presets[key].name = newName;
+  setUserPresets(presets);
+  closeRenameModal();
+  refreshPresetDropdown(`user:${key}`);
+  showSaveStatus(`이름 변경됨: "${newName}"`);
+}
+
+function deleteCurrentUserPreset() {
+  if (!activePresetId.startsWith('user:')) return;
+  const key = activePresetId.replace('user:', '');
+  const presets = getUserPresets();
+  if (!presets[key]) return;
+  if (!confirm(`"${presets[key].name}" 프리셋을 삭제할까요?`)) return;
+  delete presets[key];
+  setUserPresets(presets);
+  refreshPresetDropdown('builtin:office');
+  loadBuiltinSample('office');
+  showSaveStatus('기본 프리셋 로드됨');
+}
+
+function onSelectPreset(val) {
+  activePresetId = val;
+  localStorage.setItem(ACTIVE_PRESET_KEY, activePresetId);
+  const isUser = val.startsWith('user:');
+  document.getElementById('deletePresetBtn').style.display = isUser ? 'inline-flex' : 'none';
+  document.getElementById('renamePresetBtn').style.display = isUser ? 'inline-flex' : 'none';
+
+  if (val.startsWith('builtin:')) {
+    loadBuiltinSample(val.replace('builtin:', ''));
+    showSaveStatus('기본 프리셋 로드됨');
+  } else if (isUser) {
+    const key = val.replace('user:', '');
+    const presets = getUserPresets();
+    if (presets[key]) { applyState(presets[key].params, presets[key].rooms); showSaveStatus(`"${presets[key].name}" 불러옴`); }
+  }
+}
+
+/* ====== 대지 위치 입력 시 용도·용도지역 자동 적용 ====== */
+function detectUsageFromAddress(addr) {
+  const lower = addr.toLowerCase().replace(/\s+/g, '');
+  if (!lower) return null;
+  for (const rule of LOCATION_USAGE_RULES) {
+    if (rule.keywords.some(k => lower.includes(k.replace(/\s+/g, '')))) return rule;
+  }
+  return null;
+}
+
+function onSiteAddressInput() {
+  const addr = document.getElementById('siteAddress').value.trim();
+  const matched = detectUsageFromAddress(addr);
+  const banner = document.getElementById('siteAutoDetectBanner');
+
+  if (matched) {
+    document.getElementById('buildingType').value = matched.buildingType;
+    document.getElementById('zoningDistrict').value = matched.zoning;
+    document.getElementById('bcrLimit').value = matched.bcr;
+    document.getElementById('farLimit').value = matched.far;
+    userEditedExpectedUsers = false;
+    document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+    banner.textContent = `자동 적용됨: ${matched.label}`;
+    banner.style.color = '#1e40af';
+  } else {
+    banner.textContent = addr ? '지정 키워드 미검출 · 주용도/용도지역 수동 선택 가능' : '대지 위치를 입력하면 용도가 자동 적용됩니다';
+    banner.style.color = '#475569';
+  }
+  markUnsaved();
+  updateCalculations();
+}
+
+function calculateAutoExpectedUsers() {
+  const typeKey = document.getElementById('buildingType').value;
+  const spec = BUILDING_SPECS[typeKey];
+  const siteArea = Math.max(1, Number(document.getElementById('siteArea').value) || 1000);
+  const far = Math.max(1, Number(document.getElementById('farLimit').value) || 400);
+  const maxGFA = siteArea * (far / 100);
+
+  let plannedGFA = 0;
+  rooms.forEach(r => { if (r.zone !== 'parking' && r.zone !== 'nature') plannedGFA += r.area; });
+  const refArea = plannedGFA >= maxGFA * 0.4 ? plannedGFA : maxGFA;
+  return Math.max(10, Math.round(refArea / spec.grossSqmPerUser));
+}
+
+function resetAutoUsers() {
+  userEditedExpectedUsers = false;
+  document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+  markUnsaved();
+  updateCalculations();
+}
+
+function onManualUsersInput() { userEditedExpectedUsers = true; markUnsaved(); updateCalculations(); }
+function onBuildingTypeChange() {
+  userEditedExpectedUsers = false;
+  document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+  markUnsaved();
+  updateCalculations();
+}
+function onDimensionOrUsageChange() {
+  if (!userEditedExpectedUsers) document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+  markUnsaved();
+  updateCalculations();
+}
+function onZoningDistrictChange() {
+  const zKey = document.getElementById('zoningDistrict').value;
+  const zSpec = ZONING_DISTRICTS[zKey];
+  if (zSpec && zSpec.maxBcr !== null && zSpec.maxFar !== null) {
+    document.getElementById('bcrLimit').value = zSpec.maxBcr;
+    document.getElementById('farLimit').value = zSpec.maxFar;
+  }
+  onDimensionOrUsageChange();
+}
+function markCustomZoning() { document.getElementById('zoningDistrict').value = 'custom'; }
+function openEumSite() {
+  const addr = encodeURIComponent(document.getElementById('siteAddress').value.trim());
+  window.open(`https://www.eum.go.kr/web/ar/lu/luLandDet.jsp?searchText=${addr}`, '_blank', 'noopener');
+}
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function getFloorList() {
+  const floors = Math.min(40, Math.max(1, Number(document.getElementById('floorCount').value) || 7));
+  const basements = Math.min(6, Math.max(0, Number(document.getElementById('basementCount').value) || 0));
+  const includeRoof = document.getElementById('includeRoof').value === 'yes';
+
+  const list = [];
+  if (includeRoof) list.push(`${floors + 1}F(옥상)`);
+  for (let f = floors; f >= 1; f--) list.push(`${f}F`);
+  for (let b = 1; b <= basements; b++) list.push(`B${b}F`);
+  return list;
+}
+
+function syncFloorDropdown(preserveValue = true) {
+  const select = document.getElementById('roomFloor');
+  const prev = select.value;
+  const floorList = getFloorList();
+  select.innerHTML = floorList.map(fl => `<option value="${fl}">${fl}</option>`).join('');
+  if (preserveValue && floorList.includes(prev)) select.value = prev;
+  else if (floorList.includes('1F')) select.value = '1F';
+  else select.value = floorList[0];
+}
+
+function onFloorOrBasementChange() { syncFloorDropdown(true); markUnsaved(); updateCalculations(); }
+function onGlobalBfToggle() {
+  document.getElementById('roomBfEnabled').checked = document.getElementById('bfMode').checked;
+  markUnsaved();
+  updateCalculations();
+}
+function onRoomFloorChange() {
+  const fl = document.getElementById('roomFloor').value;
+  const zone = document.getElementById('roomZone').value;
+  if (zone === 'core' && fl !== '1F' && !fl.startsWith('B')) {
+    document.getElementById('roomBfEnabled').checked = false;
+  }
+  updateRoomRecommendation();
+}
+function toggleRoomBfButton() {
+  const chk = document.getElementById('roomBfEnabled');
+  chk.checked = !chk.checked;
+  updateRoomRecommendation();
+}
+
+function getBuildingParams() {
+  const projectTitle = document.getElementById('projectTitle').value.trim() || '건축물 신축 계획안';
+  const siteAddress = document.getElementById('siteAddress').value.trim();
+  const zoningKey = document.getElementById('zoningDistrict').value;
+  const zoningSpec = ZONING_DISTRICTS[zoningKey] || ZONING_DISTRICTS.custom;
+  const typeKey = document.getElementById('buildingType').value;
+  const spec = BUILDING_SPECS[typeKey];
+
+  const siteArea = Math.max(1, Number(document.getElementById('siteArea').value) || 1000);
+  const expectedUsers = Math.max(1, Number(document.getElementById('expectedUsers').value) || 100);
+  const bcr = Math.max(1, Number(document.getElementById('bcrLimit').value) || 60);
+  const far = Math.max(1, Number(document.getElementById('farLimit').value) || 400);
+  const floors = Math.min(40, Math.max(1, Number(document.getElementById('floorCount').value) || 7));
+  const basements = Math.min(6, Math.max(0, Number(document.getElementById('basementCount').value) || 0));
+  const floorHeight = Math.max(2.7, Number(document.getElementById('floorHeight').value) || 3.9);
+  const northSetback = Math.max(0.5, Number(document.getElementById('northSetback').value) || 4.5);
+  const includeRoof = document.getElementById('includeRoof').value === 'yes';
+  const bfMode = document.getElementById('bfMode').checked;
+
+  const maxFootprint = Math.round(siteArea * (bcr / 100));
+  const maxGFA = Math.round(siteArea * (far / 100));
+  const avgFloorArea = Math.round(maxGFA / floors);
+
+  const estBuildingHeight = Number((floors * floorHeight + 1.2).toFixed(1));
+  const maxHeightByNorthSetback = northSetback <= 1.5 ? 10.0 : Number((northSetback * 2).toFixed(1));
+
+  let plannedGFA = 0, plannedBasementArea = 0, plannedNatureArea = 0, maxFloorFootprintUsed = 0;
+  const floorSums = {};
+  rooms.forEach(r => {
+    floorSums[r.floor] = (floorSums[r.floor] || 0) + r.area;
+    if (r.zone === 'parking') plannedBasementArea += r.area;
+    else if (r.zone === 'nature') plannedNatureArea += r.area;
+    else plannedGFA += r.area;
+  });
+
+  Object.entries(floorSums).forEach(([fl, sum]) => {
+    if (!fl.startsWith('B') && !fl.includes('옥상')) {
+      if (sum > maxFloorFootprintUsed) maxFloorFootprintUsed = sum;
+    }
+  });
+
+  const parkingBasisArea = plannedGFA > 0 ? plannedGFA : maxGFA;
+  const estParkingCount = Math.max(1, Math.ceil(parkingBasisArea / spec.parkingSqmPerCar));
+  const sqmPerParkingSlot = bfMode ? 36 : 32;
+  const estParkingArea = estParkingCount * sqmPerParkingSlot;
+
+  const requiredNetByUsers = Math.round(expectedUsers * spec.sqmPerPersonNet);
+
+  const needsTwoStairs = floors >= 3 && (maxFloorFootprintUsed >= 400 || avgFloorArea >= 400 || typeKey === 'culture' || typeKey === 'education');
+  const needsSpecialEscapeStair = floors >= 11 || basements >= 3;
+  const needsEmergencyElevator = estBuildingHeight > 31;
+  const recommendedPassengerElevators = Math.max(1, Math.ceil(expectedUsers / 180));
+
+  return {
+    projectTitle, siteAddress, zoningKey, zoningSpec, typeKey, spec,
+    siteArea, expectedUsers, bcr, far, floors, basements, floorHeight, northSetback,
+    includeRoof, bfMode, maxFootprint, maxGFA, avgFloorArea,
+    estBuildingHeight, maxHeightByNorthSetback,
+    plannedGFA, plannedBasementArea, plannedNatureArea,
+    plannedTotalAll: plannedGFA + plannedBasementArea + plannedNatureArea,
+    maxFloorFootprintUsed, parkingBasisArea, estParkingCount, estParkingArea, sqmPerParkingSlot,
+    requiredNetByUsers, needsTwoStairs, needsSpecialEscapeStair, needsEmergencyElevator, recommendedPassengerElevators
+  };
+}
+
+function updateCodeAnalysis() {
+  const p = getBuildingParams();
+  const encodedAddr = encodeURIComponent(p.siteAddress || '대한민국');
+
+  let sunlightHtml = '';
+  if (p.zoningSpec.sunlightRule) {
+    const isSunlightOver = p.estBuildingHeight > p.maxHeightByNorthSetback;
+    sunlightHtml = isSunlightOver
+      ? `<span class="law-pill warn">일조권 사선후퇴 필요</span> 정북 이격 ${p.northSetback}m 기준 수직 허용높이 <b>${p.maxHeightByNorthSetback}m</b> vs 예상높이 <b>${p.estBuildingHeight}m</b> → 상층부 정북방향 셋백(계단형 매스) 필수.`
+      : `<span class="law-pill ok">일조권 수직이격 충족</span> 정북 이격 ${p.northSetback}m 기준 수직 허용높이(${p.maxHeightByNorthSetback}m) 이내입니다.`;
+  } else {
+    sunlightHtml = `<span class="law-pill info">일조권 일반제외</span> ${p.zoningSpec.name} (단, 정북 인접 대지가 전용·일반주거지역인 경우 높이의 1/2 이격 적용).`;
+  }
+
+  const stairText = p.needsSpecialEscapeStair
+    ? `11층 이상(또는 지하3층 이하) 해당 → <b>특별피난계단</b> 및 부속실 확보 필수`
+    : (p.needsTwoStairs ? `거실 바닥면적 400㎡ 이상(또는 문화·교육시설) → <b>직통계단 2개소 이상</b>(보행거리 30~50m 이내) 필수` : `직통계단 1개소 이상 가능(바닥면적 400㎡ 초과 시 2개소)`);
+
+  const evText = p.needsEmergencyElevator
+    ? `높이 31m 초과(${p.estBuildingHeight}m) → <b>비상용 승강기</b> 별도 설치 필수 + 승용 ${p.recommendedPassengerElevators}대 권장`
+    : `승용 승강기 <b>${p.recommendedPassengerElevators}대</b> 권장 (6층 이상 연면적 2,000㎡ 초과 시 승강기 의무)`;
+
+  document.getElementById('codeCheckBox').innerHTML = `
+    <div class="code-panel-head">
+      <b>[일조권 · 피난계단 · 승강기 · BF 법규 자동 검토]</b>
+      <span>층고 ${p.floorHeight}m · 최고높이 ${p.estBuildingHeight}m</span>
+    </div>
+    <div>• ${sunlightHtml}</div>
+    <div style="margin-top:4px;">• <span class="law-pill info">피난·직통계단</span> ${stairText}</div>
+    <div style="margin-top:4px;">• <span class="law-pill info">승강기·주차</span> ${evText} · 부설주차 <b>법정 ${p.estParkingCount}대</b>(${p.estParkingArea.toLocaleString()}㎡)</div>
+    <div class="source-links">
+      <a class="source-link" href="https://www.eum.go.kr/web/ar/lu/luLandDet.jsp?searchText=${encodedAddr}" target="_blank" rel="noopener">토지이음 ↗</a>
+      <a class="source-link" href="https://www.law.go.kr/법령/건축법시행령" target="_blank" rel="noopener">건축법 시행령(직통계단·일조권) ↗</a>
+      <a class="source-link" href="https://www.law.go.kr/법령/장애인ㆍ노인ㆍ임산부등의편의증진보장에관한법률시행규칙" target="_blank" rel="noopener">장애인등편의법(BF) ↗</a>
+    </div>
+  `;
+}
+
+function findMatchingRule(roomName) {
+  const lower = roomName.toLowerCase().replace(/\s+/g, '');
+  for (const rule of SPECIALIZED_FACILITY_RULES) {
+    if (rule.match.some(m => lower.includes(m.replace(/\s+/g, '')))) return rule;
+  }
+  return null;
+}
+
+function getRoomUnitDensity(roomName, zone) {
+  const matched = findMatchingRule(roomName);
+  if (matched) return matched.sqmPerPerson;
+  return ZONE_META[zone]?.defaultSqmPerPerson ?? 8.0;
+}
+
+function updateRoomRecommendation() {
+  const p = getBuildingParams();
+  const rawName = document.getElementById('roomName').value.trim();
+  const lowerName = rawName.toLowerCase();
+  const zoneSelect = document.getElementById('roomZone');
+  const roomBfChecked = document.getElementById('roomBfEnabled').checked;
+  const roomFloorVal = document.getElementById('roomFloor').value;
+
+  const matchedRule = findMatchingRule(rawName);
+  if (matchedRule) {
+    zoneSelect.value = matchedRule.zone;
+  } else {
+    if (lowerName.includes('주차') || lowerName.includes('램프')) zoneSelect.value = 'parking';
+    else if (lowerName.includes('테라스') || lowerName.includes('정원') || lowerName.includes('중정') || lowerName.includes('옥상')) zoneSelect.value = 'nature';
+    else if (lowerName.includes('코어')) zoneSelect.value = 'core';
+    else if (lowerName.includes('전시') || lowerName.includes('라운지') || lowerName.includes('홀') || lowerName.includes('아트리움')) zoneSelect.value = 'public';
+  }
+
+  const zone = zoneSelect.value;
+  document.getElementById('roomBfLabelText').textContent =
+    (zone === 'core' && roomFloorVal !== '1F' && !roomFloorVal.startsWith('B'))
+      ? `${roomFloorVal} 코어 BF 디자인 면적 가산 적용`
+      : '이 실에 BF 디자인 면적 가산 적용';
+
+  const floorCap = Math.max(40, Math.round(p.maxFootprint * 0.85));
+  const singleRoomCap = Math.max(45, Math.round(p.maxFootprint * 0.55));
+
+  let recArea = 100, badgeHtml = '', summaryText = '', detailTip = '';
+
+  if (matchedRule) {
+    let base = matchedRule.baseArea;
+    if (lowerName.includes('화장실') && p.expectedUsers > 250) {
+      base = Math.min(60, Math.round(base + (p.expectedUsers - 250) * 0.035));
+    }
+    if (matchedRule.zone === 'parking') {
+      const divFloors = Math.max(1, p.basements || 1);
+      recArea = Math.min(floorCap, Math.round(p.estParkingArea / divFloors));
+      badgeHtml = `<span class="ai-tag">AI 법정주차 산출</span>${roomBfChecked ? '<span class="bf-tag">BF 적용</span>' : '<span class="bf-off-tag">BF 미적용</span>'}`;
+      summaryText = `법정 부설주차장 <b>${p.estParkingCount}대</b>(총 <b>${p.estParkingArea.toLocaleString()}㎡</b>)를 지하 ${divFloors}개 층 분배 시 층당 약 <b>${recArea.toLocaleString()}㎡</b>입니다.`;
+      detailTip = matchedRule.tip;
+    } else {
+      const bfFactor = roomBfChecked ? matchedRule.bfMultiplier : 1.0;
+      recArea = Math.min(Math.round(base * bfFactor), floorCap);
+      const bfNote = (roomBfChecked && bfFactor > 1.0)
+        ? ` (기본 ${base}㎡ × BF +${Math.round((bfFactor - 1) * 100)}%)`
+        : ` (BF 미적용 · 기본 ${base}㎡)`;
+      const capTxt = matchedRule.sqmPerPerson > 0 ? ` · 권장 수용 약 <b>${Math.max(1, Math.round(recArea / matchedRule.sqmPerPerson))}명</b>` : '';
+      badgeHtml = `<span class="ai-tag">AI 고유시설 원단위</span>${roomBfChecked ? '<span class="bf-tag">BF 적용</span>' : '<span class="bf-off-tag">BF 미적용</span>'}`;
+      summaryText = `<b>"${rawName || matchedRule.unitLabel}"</b> [${roomFloorVal}]은 1개실당 약 <b>${recArea.toLocaleString()}㎡</b>${bfNote}${capTxt}가 적정합니다.`;
+      detailTip = matchedRule.tip;
+    }
+  } else if (zone === 'core') {
+    const bfCoreFactor = roomBfChecked ? 1.22 : 1.0;
+    recArea = Math.min(floorCap, Math.max(30, Math.round(p.avgFloorArea * p.spec.coreShare * bfCoreFactor)));
+    badgeHtml = `<span class="ai-tag">AI 코어율 산출</span>${roomBfChecked ? '<span class="bf-tag">BF 적용</span>' : '<span class="bf-off-tag">BF 미적용</span>'}`;
+    summaryText = `${roomFloorVal} 코어(${p.spec.name} 기준층 코어율 ${Math.round(p.spec.coreShare * 100)}%)${roomBfChecked ? ' + BF 가산(+22%)' : ' · BF 미적용'} 기준 약 <b>${recArea.toLocaleString()}㎡</b>입니다.`;
+    detailTip = '1층 이상 코어에서 BF를 제외하려면 위 버튼으로 끄거나, 표 상단의 일괄 제어 버튼을 사용하세요.';
+  } else if (zone === 'nature') {
+    recArea = Math.min(floorCap, Math.max(40, Math.round(p.maxFootprint * p.spec.natureShare)));
+    badgeHtml = `<span class="ai-tag">외부공간 원단위</span>`;
+    summaryText = `외부 테라스·정원은 건축면적(${p.maxFootprint.toLocaleString()}㎡)의 <b>${Math.round(p.spec.natureShare * 100)}%</b>인 약 <b>${recArea.toLocaleString()}㎡</b>가 적정합니다.`;
+    detailTip = '옥외정원·필로티는 바닥면적 산입 제외 요건을 함께 확인하세요.';
+  } else {
+    const share = zone === 'work' ? p.spec.workShare : p.spec.publicShare;
+    const gfaBasedTotal = Math.round(p.maxGFA * share);
+    const activeFloors = Math.max(1, zone === 'work' ? Math.max(1, p.floors - 1) : Math.min(2, p.floors));
+    const bfFactor = roomBfChecked ? 1.08 : 1.0;
+    recArea = Math.min(singleRoomCap, Math.max(45, Math.round((gfaBasedTotal / activeFloors) * bfFactor)));
+    const density = getRoomUnitDensity(rawName, zone);
+    const estRoomCap = density > 0 ? Math.max(1, Math.round(recArea / density)) : 0;
+    badgeHtml = `<span class="ai-tag">AI 용도별 적정면적</span>${roomBfChecked ? '<span class="bf-tag">BF 적용</span>' : '<span class="bf-off-tag">BF 미적용</span>'}`;
+    summaryText = `<b>"${rawName || '일반 실'}"</b>은 약 <b>${recArea.toLocaleString()}㎡</b>(권장 수용 약 <b>${estRoomCap}명</b>)로 산출되었습니다.`;
+    detailTip = '여러 층에 동일한 실을 배치하려면 우측 "여러 층 일괄 추가" 버튼을 활용하세요.';
+  }
+
+  currentRecommendedArea = recArea;
+  document.getElementById('recommendationBox').innerHTML = `
+    <div>${badgeHtml} <b>[${p.spec.name} · 이용인원 ${p.expectedUsers}명]</b></div>
+    <div style="margin-top:5px;">${summaryText}</div>
+    <div style="margin-top:4px; font-size:11px; color:#5a4d4a;">※ ${detailTip}</div>
+  `;
+}
+
+function applyRecommendedArea() { document.getElementById('roomArea').value = currentRecommendedArea; }
+
+function addRoom() {
+  const name = document.getElementById('roomName').value.trim() || '이름 없는 실';
+  const zone = document.getElementById('roomZone').value;
+  const floor = document.getElementById('roomFloor').value;
+  const area = Math.max(1, Number(document.getElementById('roomArea').value) || 20);
+  const bfApplied = document.getElementById('roomBfEnabled').checked;
+
+  rooms.push({ id: Date.now() + Math.random(), name, zone, floor, area, bfApplied });
+  if (!userEditedExpectedUsers) document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+  markUnsaved();
+  updateCalculations();
+}
+
+function openBulkAddModal() {
+  const floors = Number(document.getElementById('floorCount').value) || 7;
+  document.getElementById('bulkStartFloor').value = 2;
+  document.getElementById('bulkEndFloor').value = Math.max(2, floors);
+  document.getElementById('bulkAddModal').classList.add('open');
+}
+function closeBulkAddModal() { document.getElementById('bulkAddModal').classList.remove('open'); }
+function confirmBulkAdd() {
+  const maxFl = Number(document.getElementById('floorCount').value) || 7;
+  const start = Math.max(1, Math.min(maxFl, Number(document.getElementById('bulkStartFloor').value) || 2));
+  const end = Math.max(start, Math.min(maxFl, Number(document.getElementById('bulkEndFloor').value) || maxFl));
+
+  const baseName = document.getElementById('roomName').value.trim() || '기준층 실';
+  const zone = document.getElementById('roomZone').value;
+  const area = Math.max(1, Number(document.getElementById('roomArea').value) || 50);
+  const bfApplied = document.getElementById('roomBfEnabled').checked;
+
+  for (let f = start; f <= end; f++) {
+    rooms.push({
+      id: Date.now() + Math.random() + f,
+      name: `${f}F ${baseName}`,
+      zone,
+      floor: `${f}F`,
+      area,
+      bfApplied
+    });
+  }
+  closeBulkAddModal();
+  if (!userEditedExpectedUsers) document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+  markUnsaved();
+  updateCalculations();
+}
+
+function duplicateRoom(id) {
+  const src = rooms.find(r => r.id === id);
+  if (!src) return;
+  rooms.push({
+    id: Date.now() + Math.random(),
+    name: `${src.name} (복사)`,
+    zone: src.zone,
+    floor: src.floor,
+    area: src.area,
+    bfApplied: src.bfApplied
+  });
+  markUnsaved();
+  updateCalculations();
+}
+
+function updateRoomAreaInline(id, newVal) {
+  const target = rooms.find(r => r.id === id);
+  if (!target) return;
+  target.area = Math.max(1, Number(newVal) || 1);
+  if (!userEditedExpectedUsers) document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+  markUnsaved();
+  updateCalculations();
+}
+
+function toggleExistingRoomBf(id) {
+  const target = rooms.find(r => r.id === id);
+  if (!target) return;
+  target.bfApplied = !target.bfApplied;
+  markUnsaved();
+  updateCalculations();
+}
+
+function bulkToggleCoreBf(enable) {
+  rooms.forEach(r => {
+    if (r.zone === 'core') {
+      if (!enable && r.floor !== '1F' && !r.floor.startsWith('B')) {
+        r.bfApplied = false;
+      } else if (enable) {
+        r.bfApplied = true;
+      }
+    }
+  });
+  markUnsaved();
+  updateCalculations();
+}
+
+function removeRoom(id) {
+  rooms = rooms.filter(r => r.id !== id);
+  if (!userEditedExpectedUsers) document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+  markUnsaved();
+  updateCalculations();
+}
+
+function updateCalculations() {
+  const p = getBuildingParams();
+  document.getElementById('maxFootprint').textContent = `${p.maxFootprint.toLocaleString()} ㎡`;
+  document.getElementById('maxGFA').textContent = `${p.maxGFA.toLocaleString()} ㎡`;
+  document.getElementById('estBuildingHeight').textContent = `${p.estBuildingHeight} m`;
+  document.getElementById('stackFloorBadge').textContent = `지상 ${p.floors}층 · 지하 ${p.basements}층`;
+  document.getElementById('tableUserBadge').textContent = `예상 이용인원 ${p.expectedUsers.toLocaleString()}명 기준`;
+
+  updateCodeAnalysis();
+  updateRoomRecommendation();
+  renderAll();
+  renderOverview();
+  renderAbCompare();
+  updateAiPromptGenerator();
+  syncOnePageSheet();
+}
+
+function renderAll() {
+  const p = getBuildingParams();
+
+  let gfaSum = 0, workSum = 0, publicSum = 0, coreSum = 0;
+  let totalSuggestedCapacity = 0;
+
+  rooms.forEach(r => {
+    if (r.zone !== 'parking' && r.zone !== 'nature') gfaSum += r.area;
+    if (r.zone === 'work') workSum += r.area;
+    if (r.zone === 'public') publicSum += r.area;
+    if (r.zone === 'core') coreSum += r.area;
+
+    const density = getRoomUnitDensity(r.name, r.zone);
+    if (density > 0 && r.zone !== 'parking' && r.zone !== 'core') {
+      totalSuggestedCapacity += Math.floor(r.area / density);
+    }
+  });
+
+  const netUsableArea = workSum + publicSum;
+  const areaPerUser = p.expectedUsers > 0 ? (netUsableArea / p.expectedUsers).toFixed(1) : '0.0';
+  const currentFar = ((gfaSum / p.siteArea) * 100).toFixed(1);
+  const efficiency = gfaSum > 0 ? Math.round(((gfaSum - coreSum) / gfaSum) * 100) : 0;
+  const coreRate = gfaSum > 0 ? Math.round((coreSum / gfaSum) * 100) : 0;
+  const remain = p.maxGFA - gfaSum;
+
+  document.getElementById('kpiGfa').textContent = `${gfaSum.toLocaleString()} ㎡`;
+  document.getElementById('kpiFarRate').textContent = `계획 용적률 ${currentFar}% / 상한 ${p.far}%`;
+
+  const userReviewEl = document.getElementById('kpiUserReview');
+  const userDetailEl = document.getElementById('kpiUserDetail');
+  if (netUsableArea === 0) {
+    userReviewEl.textContent = '실 미입력';
+    userReviewEl.style.color = 'var(--muted)';
+    userDetailEl.textContent = `자동 산정 이용인원 ${p.expectedUsers}명`;
+  } else if (netUsableArea < p.requiredNetByUsers * 0.85) {
+    userReviewEl.textContent = `면적 부족 (${Math.round((netUsableArea / p.requiredNetByUsers) * 100)}%)`;
+    userReviewEl.style.color = '#c92a2a';
+    userDetailEl.textContent = `1인당 ${areaPerUser}㎡ (권장 ${p.spec.sqmPerPersonNet}㎡)`;
+  } else if (netUsableArea > p.requiredNetByUsers * 1.45) {
+    userReviewEl.textContent = '여유 과다';
+    userReviewEl.style.color = '#3b6e8c';
+    userDetailEl.textContent = `1인당 ${areaPerUser}㎡ 확보 (수용 약 ${totalSuggestedCapacity}명)`;
+  } else {
+    userReviewEl.textContent = '인원 대비 적정';
+    userReviewEl.style.color = '#2b8a3e';
+    userDetailEl.textContent = `1인당 ${areaPerUser}㎡ 확보 (수용 약 ${totalSuggestedCapacity}명)`;
+  }
+
+  document.getElementById('kpiEfficiency').textContent = `${efficiency}%`;
+  document.getElementById('kpiCoreRatio').textContent = `전용·공용 ${netUsableArea.toLocaleString()}㎡ · 코어 ${coreRate}%`;
+
+  const statusBox = document.getElementById('kpiStatusBox');
+  const statusEl = document.getElementById('kpiStatus');
+  const remainEl = document.getElementById('kpiRemain');
+  if (remain < 0) {
+    statusBox.className = 'kpi warn';
+    statusEl.textContent = '용적률 초과';
+    remainEl.textContent = `${Math.abs(remain).toLocaleString()} ㎡ 초과됨 · 주차 ${p.estParkingCount}대`;
+  } else {
+    statusBox.className = 'kpi ok';
+    statusEl.textContent = '법정 범위 내';
+    remainEl.textContent = `잔여 ${remain.toLocaleString()} ㎡ · 법정주차 ${p.estParkingCount}대`;
+  }
+
+  const recommendedCorridorBuffer = Math.round(netUsableArea * 0.14);
+  const totalWithCorridor = gfaSum + recommendedCorridorBuffer;
+  const totalCircRatio = totalWithCorridor > 0 ? Math.round(((coreSum + recommendedCorridorBuffer) / totalWithCorridor) * 100) : 0;
+  const netPct = totalWithCorridor > 0 ? Math.round((netUsableArea / totalWithCorridor) * 100) : 0;
+  const corePct = totalWithCorridor > 0 ? Math.round((coreSum / totalWithCorridor) * 100) : 0;
+  const bufPct = Math.max(0, 100 - netPct - corePct);
+
+  document.getElementById('circulationAnalysisBox').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <b>[순환동선 · 복도 버퍼 면적 검증]</b>
+      <span>권장 복도 버퍼(+14%): 약 <b>${recommendedCorridorBuffer.toLocaleString()}㎡</b> · 총 순환율(코어+복도) <b>${totalCircRatio}%</b></span>
+    </div>
+    <div class="circ-meter">
+      <div class="circ-seg-net" style="width:${netPct}%" title="순수 실 면적 ${netPct}%"></div>
+      <div class="circ-seg-core" style="width:${corePct}%" title="코어·설비 ${corePct}%"></div>
+      <div class="circ-seg-buffer" style="width:${bufPct}%" title="복도·홀 동선 버퍼 ${bufPct}%"></div>
+    </div>
+    <div style="font-size:11px; color:var(--muted);">
+      • 현재 입력된 실 합계(<b>${gfaSum.toLocaleString()}㎡</b>)에 평면 배치 시 필요한 복도·홀 동선 버퍼(약 <b>${recommendedCorridorBuffer.toLocaleString()}㎡</b>)를 더하면 실제 필요 지상 연면적은 약 <b>${totalWithCorridor.toLocaleString()}㎡</b>(법정 상한 대비 ${Math.round((totalWithCorridor / p.maxGFA) * 100)}%)입니다.
+    </div>
+  `;
+
+  renderStack(p.maxFootprint);
+  renderTable(p);
+}
+
+function renderStack(maxFootprint) {
+  const floorOrder = getFloorList();
+  const stackEl = document.getElementById('stackDiagram');
+  stackEl.innerHTML = '';
+
+  const scaleBase = Math.max(maxFootprint, 400);
+  const extraFloors = [...new Set(rooms.map(r => r.floor))].filter(f => !floorOrder.includes(f));
+  const fullRenderFloors = [...floorOrder, ...extraFloors];
+
+  fullRenderFloors.forEach(fl => {
+    const flRooms = rooms.filter(r => r.floor === fl);
+    const flSum = flRooms.reduce((acc, r) => acc + r.area, 0);
+    const isOutOfRange = !floorOrder.includes(fl);
+
+    const row = document.createElement('div');
+    row.className = 'floor-row';
+
+    const segs = flRooms.map(r => {
+      const pct = Math.min(100, (r.area / scaleBase) * 100);
+      return `<div class="room-seg" style="width:${pct}%; background:${ZONE_META[r.zone].color}" title="${r.name} (${r.area}㎡)">${r.name} ${r.area}</div>`;
+    }).join('');
+
+    const isOverFootprint = !fl.startsWith('B') && !fl.includes('옥상') && flSum > maxFootprint;
+    row.innerHTML = `
+      <div class="floor-label" style="${isOutOfRange ? 'color:#b91c1c;' : ''}">${fl}${isOutOfRange ? '*' : ''}</div>
+      <div class="floor-bar-bg">${segs}</div>
+      <div class="floor-area-txt ${isOverFootprint ? 'over' : ''}">${flSum.toLocaleString()} ㎡</div>
+    `;
+    stackEl.appendChild(row);
+  });
+}
+
+function renderTable(p) {
+  const tbody = document.getElementById('roomTableBody');
+  if (rooms.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:24px;">좌측에서 실을 추가하면 층별 면적 및 이용인원·BF 적정성 재검토 결과가 표시됩니다.</td></tr>`;
+    return;
+  }
+
+  const floorOrder = getFloorList();
+  const sorted = [...rooms].sort((a, b) => {
+    const ia = floorOrder.indexOf(a.floor);
+    const ib = floorOrder.indexOf(b.floor);
+    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  });
+
+  tbody.innerHTML = sorted.map(r => {
+    const isBf = r.bfApplied !== undefined ? r.bfApplied : p.bfMode;
+    const rule = findMatchingRule(r.name);
+    const density = getRoomUnitDensity(r.name, r.zone);
+    let capText = '-';
+    let statusBadge = `<span class="badge-cap ok">적정</span>`;
+
+    if (r.zone === 'parking') {
+      const cars = Math.floor(r.area / p.sqmPerParkingSlot);
+      capText = `약 ${cars}대`;
+      statusBadge = `<span class="badge-cap ok">주차분담 적정</span>`;
+    } else if (r.zone === 'core') {
+      const minBfArea = rule ? Math.round(rule.baseArea * rule.bfMultiplier) : 28;
+      capText = isBf ? `BF권장 ${minBfArea}㎡` : `일반코어`;
+      statusBadge = isBf
+        ? `<span class="badge-cap ok">BF 적용</span>`
+        : `<span class="badge-cap neutral">BF 미적용</span>`;
+    } else if (density > 0) {
+      const cap = Math.max(1, Math.floor(r.area / density));
+      capText = `약 ${cap}명 (${density}㎡/인)`;
+      statusBadge = `<span class="badge-cap ok">${isBf ? 'BF·수용 적정' : '수용 적정'}</span>`;
+    }
+
+    return `
+      <tr>
+        <td><b>${r.floor}</b></td>
+        <td>${r.name}</td>
+        <td><span style="color:${ZONE_META[r.zone].color}; font-weight:700;">● ${ZONE_META[r.zone].name}</span></td>
+        <td class="num"><input type="number" class="inline-area-input" value="${r.area}" min="1" onchange="updateRoomAreaInline(${r.id}, this.value)"> ㎡</td>
+        <td class="num">${capText}</td>
+        <td>
+          ${statusBadge}
+          <button type="button" class="btn-sm" style="padding:1px 6px; font-size:10.5px; margin-left:4px;" onclick="toggleExistingRoomBf(${r.id})">
+            ${isBf ? 'BF 끄기' : 'BF 켜기'}
+          </button>
+        </td>
+        <td class="num">
+          <button class="btn-sm" style="padding:1px 5px; font-size:10.5px;" onclick="duplicateRoom(${r.id})" title="실 복제">복제</button>
+          <button class="del-btn" onclick="removeRoom(${r.id})" title="삭제">✕</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function updateAiPromptGenerator() {
+  const p = getBuildingParams();
+  const hasNature = rooms.some(r => r.zone === 'nature');
+  const hasPublic = rooms.some(r => r.zone === 'public');
+  const sunlightNote = p.zoningSpec.sunlightRule ? ', stepped setback massing on the north facade for sunlight regulation' : '';
+  const natureNote = hasNature ? ', landscaped rooftop garden and sunken courtyard terrace' : '';
+  const publicNote = hasPublic ? ', double-height transparent public atrium lobby on the ground floor' : '';
+
+  const prompt = `Architectural exterior perspective rendering of a ${p.floors}-story ${p.spec.enName}${publicNote}${natureNote}${sunlightNote}, warm limestone and exposed architectural concrete facade with refined aluminum louvers, soft natural daylight, pedestrian eye-level view, clean contemporary Korean urban context, photorealistic D5 Render style, 8k resolution --ar 16:9`;
+  document.getElementById('aiPromptOutput').textContent = prompt;
+}
+
+function copyAiPrompt() {
+  const txt = document.getElementById('aiPromptOutput').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    alert('AI 렌더링 프롬프트가 클립보드에 복사되었습니다.');
+  });
+}
+
+function exportCSV() {
+  const p = getBuildingParams();
+  const floorOrder = getFloorList();
+  const sorted = [...rooms].sort((a, b) => {
+    const ia = floorOrder.indexOf(a.floor);
+    const ib = floorOrder.indexOf(b.floor);
+    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  });
+
+  const rows = [
+    ['프로젝트명', p.projectTitle],
+    ['대지위치', p.siteAddress],
+    ['용도지역', p.zoningSpec.name],
+    ['주용도', p.spec.name],
+    ['대지면적(㎡)', p.siteArea],
+    ['계획 지상 연면적(㎡)', p.plannedGFA],
+    ['예상 이용인원(명)', p.expectedUsers],
+    [],
+    ['층', '실 명칭', '조닝 분류', '계획 면적(㎡)', 'BF 적용 여부']
+  ];
+
+  sorted.forEach(r => {
+    const isBf = r.bfApplied !== undefined ? r.bfApplied : p.bfMode;
+    rows.push([r.floor, r.name, ZONE_META[r.zone].name, r.area, isBf ? 'BF적용' : '일반']);
+  });
+
+  const csvContent = '\uFEFF' + rows.map(e => e.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${p.projectTitle.replace(/\s+/g, '_')}_스페이스프로그램.csv`;
+  a.click();
+}
+
+function renderOverview() {
+  const p = getBuildingParams();
+  const plannedFootprint = p.maxFloorFootprintUsed > 0 ? p.maxFloorFootprintUsed : p.maxFootprint;
+  const plannedBcr = ((plannedFootprint / p.siteArea) * 100).toFixed(2);
+  const plannedFar = ((p.plannedGFA / p.siteArea) * 100).toFixed(2);
+  const totalGrossAll = p.plannedGFA + p.plannedBasementArea;
+  const plannedCars = Math.floor(p.plannedBasementArea / p.sqmPerParkingSlot);
+  const bfCars = Math.max(1, Math.ceil(Math.max(p.estParkingCount, plannedCars) * 0.03));
+
+  const floorOrder = getFloorList();
+  const floorRowsHtml = floorOrder.map(fl => {
+    const flRooms = rooms.filter(r => r.floor === fl);
+    if (flRooms.length === 0) return '';
+    const sum = flRooms.reduce((acc, r) => acc + r.area, 0);
+    const usageNames = flRooms.map(r => `${r.name}(${r.area}㎡)`).join(', ');
+    const isFarIncluded = !fl.startsWith('B') && !fl.includes('옥상');
+    return `
+      <tr>
+        <td style="text-align:center; font-weight:700;">${fl}</td>
+        <td style="text-align:right; font-weight:700;">${sum.toLocaleString()} ㎡</td>
+        <td>${usageNames}</td>
+        <td style="text-align:center;">${isFarIncluded ? '용적률 산입' : '용적률 제외'}</td>
+      </tr>
+    `;
+  }).filter(Boolean).join('');
+
+  document.getElementById('buildingOverviewContainer').innerHTML = `
+    <table class="overview-table">
+      <tbody>
+        <tr>
+          <th>공사명</th>
+          <td colspan="3"><b>${p.projectTitle}</b></td>
+        </tr>
+        <tr>
+          <th>대지위치</th>
+          <td colspan="3">${p.siteAddress || '미입력'}</td>
+        </tr>
+        <tr>
+          <th>지역·지구</th>
+          <td>${p.zoningSpec.name}</td>
+          <th>건축물 주용도</th>
+          <td>${p.spec.name}</td>
+        </tr>
+        <tr>
+          <th>대지면적</th>
+          <td><b>${p.siteArea.toLocaleString()} ㎡</b></td>
+          <th>예상 이용인원</th>
+          <td><b>${p.expectedUsers.toLocaleString()} 명</b></td>
+        </tr>
+        <tr>
+          <th>건축면적 (기준층 최대)</th>
+          <td><b>${plannedFootprint.toLocaleString()} ㎡</b> (법정 상한 ${p.maxFootprint.toLocaleString()} ㎡)</td>
+          <th>건폐율 (계획 / 법정)</th>
+          <td><b>${plannedBcr}%</b> / ${p.bcr}% 이하</td>
+        </tr>
+        <tr>
+          <th>연면적 합계 (지상+지하)</th>
+          <td><b>${totalGrossAll.toLocaleString()} ㎡</b> (지하 ${p.plannedBasementArea.toLocaleString()} ㎡ 포함)</td>
+          <th>용적률 산정 연면적</th>
+          <td><b>${p.plannedGFA.toLocaleString()} ㎡</b> (법정 상한 ${p.maxGFA.toLocaleString()} ㎡)</td>
+        </tr>
+        <tr>
+          <th>용적률 (계획 / 법정)</th>
+          <td><b>${plannedFar}%</b> / ${p.far}% 이하</td>
+          <th>규모 · 최고높이</th>
+          <td>지하 ${p.basements}층 / 지상 ${p.floors}층 (약 <b>${p.estBuildingHeight}m</b>)</td>
+        </tr>
+        <tr>
+          <th>주차대수 (계획 / 법정)</th>
+          <td><b>계획 약 ${plannedCars}대</b> / 법정 ${p.estParkingCount}대 이상 (장애인전용 ${bfCars}대 포함)</td>
+          <th>피난·승강기·BF</th>
+          <td>${p.needsTwoStairs ? '직통계단 2개소' : '직통계단 1개소'} · 승강기 ${p.recommendedPassengerElevators}대 · ${p.bfMode ? 'BF 기본적용' : 'BF 선택적용'}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="overview-subtable">
+      <thead>
+        <tr>
+          <th style="width:12%;">층별</th>
+          <th style="width:16%;">바닥면적 합계</th>
+          <th>주요 실 구성 (스페이스 프로그램)</th>
+          <th style="width:15%;">비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${floorRowsHtml || '<tr><td colspan="4" style="text-align:center; color:var(--muted);">입력된 실이 없습니다.</td></tr>'}
+      </tbody>
+    </table>
+  `;
+}
+
+function syncOnePageSheet() {
+  const p = getBuildingParams();
+  const plannedFootprint = p.maxFloorFootprintUsed > 0 ? p.maxFloorFootprintUsed : p.maxFootprint;
+  const plannedBcr = ((plannedFootprint / p.siteArea) * 100).toFixed(2);
+  const plannedFar = ((p.plannedGFA / p.siteArea) * 100).toFixed(2);
+  const totalGrossAll = p.plannedGFA + p.plannedBasementArea;
+  const plannedCars = Math.floor(p.plannedBasementArea / p.sqmPerParkingSlot);
+
+  const floorOrder = getFloorList();
+  const sortedRooms = [...rooms].sort((a, b) => {
+    const ia = floorOrder.indexOf(a.floor);
+    const ib = floorOrder.indexOf(b.floor);
+    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  });
+
+  const progRows = sortedRooms.map(r => {
+    const isBf = r.bfApplied !== undefined ? r.bfApplied : p.bfMode;
+    const density = getRoomUnitDensity(r.name, r.zone);
+    const capStr = r.zone === 'parking'
+      ? `약 ${Math.floor(r.area / p.sqmPerParkingSlot)}대`
+      : (density > 0 ? `약 ${Math.max(1, Math.floor(r.area / density))}명` : '-');
+    return `
+      <tr>
+        <td style="text-align:center; font-weight:700;">${r.floor}</td>
+        <td>${r.name}</td>
+        <td style="text-align:center;">${ZONE_META[r.zone].name}</td>
+        <td class="num"><b>${r.area.toLocaleString()}</b></td>
+        <td class="num">${capStr}</td>
+        <td style="text-align:center;">${isBf ? 'BF적용' : '일반'}</td>
+      </tr>
+    `;
+  }).join('');
+
+  document.getElementById('onePagePrintSheet').innerHTML = `
+    <div class="sheet-header">
+      <h1>${p.projectTitle} — 건축개요 및 스페이스 프로그램 요약표</h1>
+      <div class="meta">대지위치: ${p.siteAddress || '-'} | 출력일: ${new Date().toLocaleDateString('ko-KR')}</div>
+    </div>
+
+    <div class="sheet-sec-title">1. 건축개요표</div>
+    <table class="sheet-ov-table">
+      <tbody>
+        <tr>
+          <th>지역·지구</th>
+          <td>${p.zoningSpec.name}</td>
+          <th>건축물 주용도</th>
+          <td>${p.spec.name}</td>
+        </tr>
+        <tr>
+          <th>대지면적</th>
+          <td><b>${p.siteArea.toLocaleString()} ㎡</b></td>
+          <th>예상 이용인원</th>
+          <td><b>${p.expectedUsers.toLocaleString()} 명</b></td>
+        </tr>
+        <tr>
+          <th>건축면적 / 건폐율</th>
+          <td><b>${plannedFootprint.toLocaleString()} ㎡</b> (계획 ${plannedBcr}% / 법정 ${p.bcr}% 이하)</td>
+          <th>규모 · 최고높이</th>
+          <td>지하 ${p.basements}층 / 지상 ${p.floors}층 (약 ${p.estBuildingHeight}m)</td>
+        </tr>
+        <tr>
+          <th>연면적 (지상/지하)</th>
+          <td><b>${totalGrossAll.toLocaleString()} ㎡</b> (지상 ${p.plannedGFA.toLocaleString()} / 지하 ${p.plannedBasementArea.toLocaleString()} ㎡)</td>
+          <th>용적률 (계획/법정)</th>
+          <td><b>${plannedFar}%</b> / ${p.far}% 이하</td>
+        </tr>
+        <tr>
+          <th>주차대수 (계획/법정)</th>
+          <td>계획 약 ${plannedCars}대 / 법정 ${p.estParkingCount}대 이상</td>
+          <th>법규·BF 기준</th>
+          <td>${p.needsTwoStairs ? '직통계단 2개소' : '직통계단 1개소'} · 승강기 ${p.recommendedPassengerElevators}대 · ${p.bfMode ? 'BF 기본적용' : 'BF 선택적용'}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sheet-sec-title">2. 층별 스페이스 프로그램 요약 (${rooms.length}개 실 · 지상 연면적 ${p.plannedGFA.toLocaleString()} ㎡)</div>
+    <table class="sheet-prog-table">
+      <thead>
+        <tr>
+          <th style="width:10%;">층</th>
+          <th>실 명칭</th>
+          <th style="width:20%;">조닝</th>
+          <th style="width:13%;">면적(㎡)</th>
+          <th style="width:15%;">권장 수용</th>
+          <th style="width:10%;">BF</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${progRows || '<tr><td colspan="6" style="text-align:center;">등록된 실 없음</td></tr>'}
+      </tbody>
+    </table>
+
+    <div class="sheet-footer-note">
+      <span>ARCHI-PROG 자동 산출 요약표 (A4 1페이지 출력 최적화)</span>
+      <span>총 ${rooms.length}개 프로그램 · 계획 용적률 ${plannedFar}%</span>
+    </div>
+  `;
+}
+
+function copyOverviewText() {
+  const p = getBuildingParams();
+  const plannedFootprint = p.maxFloorFootprintUsed > 0 ? p.maxFloorFootprintUsed : p.maxFootprint;
+  const plannedBcr = ((plannedFootprint / p.siteArea) * 100).toFixed(2);
+  const plannedFar = ((p.plannedGFA / p.siteArea) * 100).toFixed(2);
+  const totalGrossAll = p.plannedGFA + p.plannedBasementArea;
+  const plannedCars = Math.floor(p.plannedBasementArea / p.sqmPerParkingSlot);
+
+  const lines = [
+    `[건축개요표] ${p.projectTitle}`,
+    `1. 대지위치: ${p.siteAddress || '미입력'}`,
+    `2. 지역·지구: ${p.zoningSpec.name}`,
+    `3. 건축물 주용도: ${p.spec.name}`,
+    `4. 대지면적: ${p.siteArea.toLocaleString()} ㎡`,
+    `5. 건축면적: ${plannedFootprint.toLocaleString()} ㎡ (건폐율 ${plannedBcr}% / 법정 ${p.bcr}% 이하)`,
+    `6. 연면적 합계: ${totalGrossAll.toLocaleString()} ㎡ (지상 ${p.plannedGFA.toLocaleString()} ㎡ / 지하 ${p.plannedBasementArea.toLocaleString()} ㎡)`,
+    `7. 용적률: ${plannedFar}% (법정 ${p.far}% 이하)`,
+    `8. 규모·최고높이: 지하 ${p.basements}층 / 지상 ${p.floors}층 (약 ${p.estBuildingHeight}m)`,
+    `9. 예상 이용인원: ${p.expectedUsers.toLocaleString()} 명`,
+    `10. 주차대수: 계획 약 ${plannedCars}대 / 법정 ${p.estParkingCount}대 이상`,
+    `11. 피난·BF: ${p.needsTwoStairs ? '직통계단 2개소' : '직통계단 1개소'} · 승강기 ${p.recommendedPassengerElevators}대 · ${p.bfMode ? 'BF 기본적용' : 'BF 선택적용'}`
+  ];
+
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    alert('건축개요표 텍스트가 클립보드에 복사되었습니다.');
+  });
+}
+
+function applyState(params, roomList) {
+  document.getElementById('projectTitle').value = params.projectTitle || '건축물 신축 계획안';
+  document.getElementById('siteAddress').value = params.siteAddress || '';
+  document.getElementById('zoningDistrict').value = params.zoningDistrict || 'custom';
+  document.getElementById('buildingType').value = params.buildingType || 'office';
+  document.getElementById('siteArea').value = params.siteArea || 1150;
+  document.getElementById('bcrLimit').value = params.bcrLimit || 60;
+  document.getElementById('farLimit').value = params.farLimit || 400;
+  document.getElementById('floorCount').value = params.floorCount || 7;
+  document.getElementById('basementCount').value = params.basementCount ?? 2;
+  document.getElementById('floorHeight').value = params.floorHeight || 3.9;
+  document.getElementById('northSetback').value = params.northSetback || 4.5;
+  document.getElementById('includeRoof').value = params.includeRoof || 'yes';
+  const bfVal = params.bfMode !== undefined ? params.bfMode : true;
+  document.getElementById('bfMode').checked = bfVal;
+  document.getElementById('roomBfEnabled').checked = bfVal;
+
+  rooms = JSON.parse(JSON.stringify(roomList || []));
+  if (params.expectedUsers) {
+    document.getElementById('expectedUsers').value = params.expectedUsers;
+    userEditedExpectedUsers = true;
+  } else {
+    userEditedExpectedUsers = false;
+    document.getElementById('expectedUsers').value = calculateAutoExpectedUsers();
+  }
+
+  const matched = detectUsageFromAddress(params.siteAddress || '');
+  const banner = document.getElementById('siteAutoDetectBanner');
+  banner.textContent = matched ? `자동 적용됨: ${matched.label}` : '대지 위치 기반 용도 설정 완료';
+
+  syncFloorDropdown(false);
+  updateCalculations();
+}
+
+function loadBuiltinSample(type) {
+  userEditedExpectedUsers = false;
+  if (type === 'office') {
+    applyState(
+      { projectTitle: '상남동 복합 업무·스튜디오 신축공사', siteAddress: '경상남도 창원시 성산구 상남동 70-5', zoningDistrict: 'general_commercial', buildingType: 'office', siteArea: 1150, expectedUsers: null, bcrLimit: 60, farLimit: 400, floorCount: 7, basementCount: 2, floorHeight: 3.9, northSetback: 4.5, includeRoof: 'yes', bfMode: true },
+      [
+        { id: 1, name: '옥상 루프탑 정원', zone: 'nature', floor: '8F(옥상)', area: 120, bfApplied: false },
+        { id: 2, name: '제작·연습 스튜디오 A', zone: 'work', floor: '7F', area: 120, bfApplied: true },
+        { id: 3, name: '제작·연습 스튜디오 B', zone: 'work', floor: '7F', area: 120, bfApplied: true },
+        { id: 4, name: '7F 계단·코어 (BF미적용)', zone: 'core', floor: '7F', area: 48, bfApplied: false },
+        { id: 5, name: '촬영스튜디오 · 호리존', zone: 'work', floor: '6F', area: 155, bfApplied: true },
+        { id: 6, name: '영상 편집·분장실', zone: 'work', floor: '6F', area: 110, bfApplied: true },
+        { id: 7, name: '6F 계단·코어 (BF미적용)', zone: 'core', floor: '6F', area: 48, bfApplied: false },
+        { id: 8, name: '일반 사무실 · 워크존', zone: 'work', floor: '5F', area: 280, bfApplied: true },
+        { id: 9, name: '중형 회의실 · 세미나실', zone: 'work', floor: '5F', area: 60, bfApplied: true },
+        { id: 10, name: '5F 계단·코어 (BF미적용)', zone: 'core', floor: '5F', area: 48, bfApplied: false },
+        { id: 11, name: '오픈 오피스 · 코워킹존', zone: 'work', floor: '4F', area: 330, bfApplied: true },
+        { id: 12, name: '4F 계단·코어 (BF미적용)', zone: 'core', floor: '4F', area: 48, bfApplied: false },
+        { id: 13, name: '도서관 · 라운지', zone: 'public', floor: '3F', area: 225, bfApplied: true },
+        { id: 14, name: '필로티 중정 테라스', zone: 'nature', floor: '3F', area: 140, bfApplied: true },
+        { id: 15, name: '팝업스토어 · 리테일', zone: 'public', floor: '2F', area: 130, bfApplied: true },
+        { id: 16, name: '헬스장 · 피트니스', zone: 'public', floor: '2F', area: 195, bfApplied: true },
+        { id: 17, name: '주출입 로비 · 카페 (BF)', zone: 'public', floor: '1F', area: 195, bfApplied: true },
+        { id: 18, name: '1F 로비코어·장애인화장실 (BF)', zone: 'core', floor: '1F', area: 78, bfApplied: true },
+        { id: 19, name: '지하 1층 주차장', zone: 'parking', floor: 'B1F', area: 560, bfApplied: true },
+        { id: 20, name: '지하 2층 주차장 · 기계실', zone: 'parking', floor: 'B2F', area: 560, bfApplied: true }
+      ]
+    );
+  } else if (type === 'culture') {
+    applyState(
+      { projectTitle: '진해 복합문화전시관 리모델링 및 증축', siteAddress: '경상남도 창원시 진해구 통신동 2-1', zoningDistrict: 'semi_residential', buildingType: 'culture', siteArea: 1800, expectedUsers: null, bcrLimit: 70, farLimit: 500, floorCount: 5, basementCount: 1, floorHeight: 4.5, northSetback: 6.0, includeRoof: 'yes', bfMode: true },
+      [
+        { id: 101, name: '옥상 전망 정원', zone: 'nature', floor: '6F(옥상)', area: 180, bfApplied: true },
+        { id: 102, name: '다목적 강당 · 세미나홀', zone: 'public', floor: '5F', area: 330, bfApplied: true },
+        { id: 103, name: '5F 코어·계단 (BF미적용)', zone: 'core', floor: '5F', area: 55, bfApplied: false },
+        { id: 104, name: '열람실 · 북카페', zone: 'public', floor: '4F', area: 340, bfApplied: true },
+        { id: 105, name: '문화창작 공방·스튜디오', zone: 'work', floor: '4F', area: 140, bfApplied: true },
+        { id: 106, name: '기획 전시실', zone: 'work', floor: '3F', area: 460, bfApplied: true },
+        { id: 107, name: '상설 전시실', zone: 'work', floor: '2F', area: 480, bfApplied: true },
+        { id: 108, name: '주출입 로비 · 아트카페', zone: 'public', floor: '1F', area: 360, bfApplied: true },
+        { id: 109, name: '1F BF코어·장애인화장실', zone: 'core', floor: '1F', area: 95, bfApplied: true },
+        { id: 110, name: '지하 1층 주차장', zone: 'parking', floor: 'B1F', area: 820, bfApplied: true }
+      ]
+    );
+  } else if (type === 'school') {
+    applyState(
+      { projectTitle: '사림동 중학교 교사 신축공사 (세부 프로그램)', siteAddress: '경상남도 창원시 의창구 사림동 120', zoningDistrict: 'class2_residential', buildingType: 'education', siteArea: 4200, expectedUsers: null, bcrLimit: 60, farLimit: 250, floorCount: 5, basementCount: 1, floorHeight: 3.8, northSetback: 11.0, includeRoof: 'yes', bfMode: true },
+      [
+        { id: 201, name: '옥상 생태학습장 · 온실', zone: 'nature', floor: '6F(옥상)', area: 240, bfApplied: false },
+        { id: 202, name: '3학년 일반교실 (6실)', zone: 'work', floor: '5F', area: 410, bfApplied: true },
+        { id: 203, name: '진로진학상담실 · 홈베이스', zone: 'public', floor: '5F', area: 150, bfApplied: true },
+        { id: 204, name: '5F 계단·코어 (BF미적용)', zone: 'core', floor: '5F', area: 76, bfApplied: false },
+        { id: 205, name: '2학년 일반교실 (6실)', zone: 'work', floor: '4F', area: 410, bfApplied: true },
+        { id: 206, name: '과학실 · 실험준비실', zone: 'work', floor: '4F', area: 110, bfApplied: true },
+        { id: 207, name: '4F 계단·코어 (BF미적용)', zone: 'core', floor: '4F', area: 76, bfApplied: false },
+        { id: 208, name: '1학년 일반교실 (6실)', zone: 'work', floor: '3F', area: 410, bfApplied: true },
+        { id: 209, name: '컴퓨터실 · 미디어랩', zone: 'work', floor: '3F', area: 105, bfApplied: true },
+        { id: 210, name: '3F 계단·코어 (BF미적용)', zone: 'core', floor: '3F', area: 76, bfApplied: false },
+        { id: 211, name: '도서실 · 열람라운지', zone: 'public', floor: '2F', area: 260, bfApplied: true },
+        { id: 212, name: '미술실 · 음악실', zone: 'work', floor: '2F', area: 195, bfApplied: true },
+        { id: 213, name: '교무실 · 교과연구실', zone: 'work', floor: '2F', area: 130, bfApplied: true },
+        { id: 214, name: '중앙 아트리움 · 다목적홀', zone: 'public', floor: '1F', area: 340, bfApplied: true },
+        { id: 215, name: '행정실 · 교장실 · 보건실', zone: 'work', floor: '1F', area: 210, bfApplied: true },
+        { id: 216, name: '1F BF코어·장애인화장실', zone: 'core', floor: '1F', area: 105, bfApplied: true },
+        { id: 217, name: '지하 1층 주차장 · 기계실', zone: 'parking', floor: 'B1F', area: 920, bfApplied: true }
+      ]
+    );
+  } else if (type === 'commercial') {
+    applyState(
+      { projectTitle: '창원 중앙동 상업·근린생활 복합시설', siteAddress: '경상남도 창원시 성산구 중앙동 상가 101', zoningDistrict: 'neighborhood_commercial', buildingType: 'neighborhood', siteArea: 1300, expectedUsers: null, bcrLimit: 70, farLimit: 520, floorCount: 6, basementCount: 2, floorHeight: 4.0, northSetback: 4.0, includeRoof: 'yes', bfMode: true },
+      [
+        { id: 301, name: '옥상 야외 라운지', zone: 'nature', floor: '7F(옥상)', area: 150, bfApplied: false },
+        { id: 302, name: '필라테스 · 요가 스튜디오', zone: 'public', floor: '6F', area: 120, bfApplied: true },
+        { id: 303, name: '헬스장 · 피트니스', zone: 'public', floor: '6F', area: 210, bfApplied: true },
+        { id: 304, name: '공유오피스 · 미팅룸', zone: 'work', floor: '5F', area: 380, bfApplied: true },
+        { id: 305, name: '클리닉 · 상담센터', zone: 'work', floor: '4F', area: 390, bfApplied: true },
+        { id: 306, name: '구내식당 · 푸드홀', zone: 'public', floor: '3F', area: 220, bfApplied: true },
+        { id: 307, name: '세미나실 · 소매존', zone: 'work', floor: '3F', area: 180, bfApplied: true },
+        { id: 308, name: '팝업스토어 · 편집숍 (2실)', zone: 'public', floor: '2F', area: 260, bfApplied: true },
+        { id: 309, name: '1층 카페 · 리테일 (BF)', zone: 'public', floor: '1F', area: 280, bfApplied: true },
+        { id: 310, name: '1F BF코어·화장실', zone: 'core', floor: '1F', area: 84, bfApplied: true },
+        { id: 311, name: '지하 1층 주차장', zone: 'parking', floor: 'B1F', area: 640, bfApplied: true },
+        { id: 312, name: '지하 2층 주차장 · 설비실', zone: 'parking', floor: 'B2F', area: 640, bfApplied: true }
+      ]
+    );
+  } else if (type === 'dormitory') {
+    applyState(
+      { projectTitle: '대학 캠퍼스 인근 청년·학생 기숙사', siteAddress: '경상남도 창원시 의창구 기숙사 부지 55', zoningDistrict: 'class3_residential', buildingType: 'housing', siteArea: 1650, expectedUsers: null, bcrLimit: 50, farLimit: 300, floorCount: 8, basementCount: 1, floorHeight: 3.3, northSetback: 14.0, includeRoof: 'yes', bfMode: true },
+      [
+        { id: 401, name: '옥상 커뮤니티 정원', zone: 'nature', floor: '9F(옥상)', area: 170, bfApplied: false },
+        { id: 402, name: '기숙사 주거유닛 (8F)', zone: 'work', floor: '8F', area: 540, bfApplied: false },
+        { id: 403, name: '기숙사 주거유닛 (7F)', zone: 'work', floor: '7F', area: 540, bfApplied: false },
+        { id: 404, name: '기숙사 주거유닛 (6F)', zone: 'work', floor: '6F', area: 540, bfApplied: false },
+        { id: 405, name: '공용 스터디룸 · 열람실', zone: 'public', floor: '5F', area: 240, bfApplied: true },
+        { id: 406, name: '공용 세탁실 · 휴게라운지', zone: 'public', floor: '5F', area: 140, bfApplied: true },
+        { id: 407, name: '기숙사 주거유닛 (4F)', zone: 'work', floor: '4F', area: 460, bfApplied: false },
+        { id: 408, name: '기숙사 주거유닛 (3F)', zone: 'work', floor: '3F', area: 460, bfApplied: false },
+        { id: 409, name: '기숙사 주거유닛 (2F)', zone: 'work', floor: '2F', area: 460, bfApplied: false },
+        { id: 410, name: '1층 안내로비 · 카페 · 관리실', zone: 'public', floor: '1F', area: 310, bfApplied: true },
+        { id: 411, name: '1F BF코어·장애인실', zone: 'core', floor: '1F', area: 92, bfApplied: true },
+        { id: 412, name: '지하 1층 주차장 · 자전거보관소', zone: 'parking', floor: 'B1F', area: 780, bfApplied: true }
+      ]
+    );
+  }
+}
+
+function exportJSON() {
+  const state = collectCurrentState();
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'archi-space-program-v8.json';
+  a.click();
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed.params && Array.isArray(parsed.rooms)) {
+        applyState(parsed.params, parsed.rooms);
+        markUnsaved();
+      } else {
+        alert('올바른 ARCHI-PROG JSON 파일 형식이 아닙니다.');
+      }
+    } catch (err) {
+      alert('JSON 파일을 읽는 중 오류가 발생했습니다.');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+(function init() {
+  loadAbSlots();
+  const savedActive = localStorage.getItem(ACTIVE_PRESET_KEY) || 'builtin:office';
+  const userPresets = getUserPresets();
+  if (savedActive.startsWith('user:') && userPresets[savedActive.replace('user:', '')]) {
+    refreshPresetDropdown(savedActive);
+    onSelectPreset(savedActive);
+  } else {
+    refreshPresetDropdown('builtin:office');
+    loadBuiltinSample('office');
+    showSaveStatus('기본 프리셋 로드됨');
+  }
+})();
+</script>
+</body>
+</html>
